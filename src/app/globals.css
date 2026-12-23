@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-overpass), "Helvetica Neue", Arial, sans-serif;
+  --color-ink: #14213d;
+  --color-sub: #4a5876;
+  --color-sky: #e6eefb;
+  --color-line: #c9d5ea;
+  --color-vio: #6e4bff;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: #fff; color: var(--color-ink); font-size: 18px; line-height: 1.6; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #1463df; outline-offset: 3px; border-radius: 6px; }
+  .gelap :focus-visible { outline-color: #fff; }
+}
+
+.lewati { position: absolute; left: 16px; top: -80px; z-index: 50; background: #14213d; color: #fff; padding: 12px 18px; border-radius: 8px; }
+.lewati:focus { top: 12px; }
+
+.tombol { display: inline-flex; min-height: 52px; align-items: center; gap: 10px; border-radius: 8px; padding: 4px 24px 0; font-weight: 700; transition: transform 0.2s; }
+.tombol:hover { transform: translateY(-2px); }
+
+/* Kode jalur: lingkaran berisi huruf seperti di papan stasiun */
+.kode { display: inline-flex; flex: none; align-items: center; justify-content: center; border-radius: 99px; font-weight: 800; line-height: 1; padding-top: 0.14em; }
+
+/* Kereta yang lewat di peta */
+.kereta { offset-rotate: auto; animation: jalan linear infinite; }
+@keyframes jalan { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.rel { stroke-dasharray: 1; stroke-dashoffset: 0; animation: gambar 1.6s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+@keyframes gambar { from { stroke-dashoffset: 1; } }
+.kereta-hp { animation: lewat linear infinite; }
+@keyframes lewat { from { left: -28px; } to { left: 100%; } }
+
+.stasiun { transition: opacity 0.2s; }
+.stasiun circle, .stasiun rect.pil { transition: stroke-width 0.2s; }
+.stasiun:hover circle, .stasiun:focus-visible circle, .stasiun:hover rect.pil { stroke-width: 9; }
+.stasiun:hover text { text-decoration: underline; }
+
+.kartu img { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.kartu:hover img { transform: translateY(-10px); }
+.logo-item img { transition: transform 0.25s; }
+.logo-item:hover img { transform: translateY(-3px) scale(1.12); }
+
+/* Kartu naik sedikit saat masuk layar. Tanpa opacity, supaya isi selalu terbaca. */
+@supports (animation-timeline: view()) {
+  .naik { animation: naik linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  @keyframes naik { from { translate: 0 48px; } }
+}
+
+.jeda { display: inline-flex; min-height: 44px; cursor: pointer; align-items: center; gap: 10px; border-radius: 8px; padding: 2px 14px 0; font-size: 16px; font-weight: 700; background: #fff; color: var(--color-ink); border: 2px solid #8492b0; }
+.jeda input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.jeda:has(:focus-visible) { outline: 3px solid #1463df; outline-offset: 3px; }
+html[data-jeda] *, html[data-jeda] *::before { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; transition: none !important; }
+  .kereta, .kereta-hp, .jeda { display: none; }
+}
