@@ -9,11 +9,11 @@ npm run dev
 
 ## Mengubah isi
 Semua teks dan data ada di `src/content/data.ts`: proyek, perjalanan, stack, sertifikat, dan kontak.
-Tambah proyek: isi satu objek di `proyek`, lalu simpan gambarnya di `public/proyek`.
+Isinya mengikuti CV. Tambah proyek: isi satu objek di `proyek`, lalu simpan gambarnya di `public/proyek`.
 Tampilannya sengaja disamakan dengan rintiskode (warna, font, kartu, animasi) di `globals.css` dan `sections.tsx`.
 
 ## Terhubung ke rintiskode
-`/proyek.json` berisi daftar proyek dan dibaca rintiskode untuk bagian "Yang pernah dibangun".
+`/proyek.json` berisi proyek yang ditandai `rintiskode: true` dan dibaca rintiskode untuk bagian "Yang pernah dibangun".
 Di Vercel rintiskode, isi `PORTFOLIO_URL` dengan alamat situs ini, lalu Redeploy.
 
 ## Deploy

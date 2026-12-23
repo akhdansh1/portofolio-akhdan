@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { bidang, heroChips, komunitas, penghargaan, perjalanan, profil, proyek, rintiskode, sertifikat, stack, type Proyek } from "@/content/data";
+import { bahasa, bidang, heroChips, organisasi, pendidikan, penghargaan, perjalanan, profil, proyek, rintiskode, semuaSertifikat, sertifikat, stack, type Proyek } from "@/content/data";
 import { PauseToggle } from "./client";
 import { BrandMark, MailIcon, SocialIcon, ToolLogo } from "./icons";
 
@@ -13,7 +13,7 @@ const luar = { target: "_blank", rel: "noopener noreferrer" };
 
 const menu = [
   ["/#proyek", "Proyek"],
-  ["/#perjalanan", "Perjalanan"],
+  ["/#pengalaman", "Pengalaman"],
   ["/#stack", "Stack"],
   ["/#kontak", "Kontak"],
 ];
@@ -42,7 +42,7 @@ const cardPos = [
   "top-0 left-[205px] z-[2] rotate-[5deg] bg-white text-ink",
   "top-[150px] left-[365px] z-[3] rotate-[-3deg] bg-cy text-ink",
 ];
-const heroProyek = ["skytrack", "siagamagma", "talentflow"].map((s) => proyek.find((p) => p.slug === s)!);
+const heroProyek = ["skytrack", "siagamagma", "quiz-blast"].map((s) => proyek.find((p) => p.slug === s)!);
 
 export function Hero() {
   return (
@@ -114,7 +114,7 @@ export function Bidang() {
       <div className="flex flex-wrap items-end justify-between gap-5">
         <h2 id="bidang-title" className={`rv ${h2}`}>Mobile, web, dan AI.</h2>
         <p className="m-0 max-w-[420px] text-lg leading-relaxed text-mut">
-          Biasanya aku pegang dari ide, desain, coding, sampai aplikasinya dipakai orang.
+          Fokusku aplikasi mobile yang tetap jalan tanpa sinyal dan punya AI di dalamnya.
         </p>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(290px,100%),1fr))] gap-5">
@@ -129,9 +129,29 @@ export function Bidang() {
   );
 }
 
-function Sampul({ p }: { p: Proyek }) {
+const ubin = ["rotate-[-7deg]", "translate-y-4 rotate-[5deg]", "-translate-y-2 rotate-[-4deg]", "translate-y-3 rotate-[8deg]"];
+
+/** Sampul untuk proyek yang tampilannya tidak dipublikasikan: logo tools yang dipakai. */
+export function SampulLogo({ p, ukuran }: { p: Proyek; ukuran: "kecil" | "sedang" | "besar" }) {
+  const besar = ukuran === "besar";
   return (
-    <div className="flex aspect-[16/10] w-full justify-center gap-4 overflow-hidden" style={{ background: p.latar }}>
+    <span aria-hidden="true" className={`flex w-full items-center justify-center overflow-hidden ${besar ? "gap-4 rounded-[28px] border-2 border-white/25 bg-ink/25 px-4 py-14 sm:gap-7 sm:py-20" : "aspect-[16/10] gap-3 sm:gap-4"}`} style={besar ? undefined : { background: p.latar }}>
+      {p.stack.filter((x) => x.logo).slice(0, 4).map((x, i) => (
+        <span key={x.nama} className={ubin[i]}>
+          <span className={`hchip flex items-center justify-center rounded-[22%] bg-white shadow-[0_14px_30px_rgba(21,17,46,0.28)] ${{ kecil: "size-14", sedang: "size-14 sm:size-[84px]", besar: "size-16 sm:size-28" }[ukuran]}`} style={{ animationDelay: `${i * -0.7}s` }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/logos/${x.logo}.svg`} alt="" className="size-[56%] object-contain" />
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Sampul({ p, kecil }: { p: Proyek; kecil?: boolean }) {
+  if (p.layar.length === 0) return <SampulLogo p={p} ukuran={kecil ? "kecil" : "sedang"} />;
+  return (
+    <span className="flex aspect-[16/10] w-full justify-center gap-4 overflow-hidden" style={{ background: p.latar }}>
       {p.bentuk === "hp" ? (
         p.layar.slice(0, 2).map((l, i) => (
           <Image key={l.src} src={l.src} alt={l.alt} width={720} height={1561} sizes="230px" className={`h-auto w-[36%] self-start rounded-[18px] border-[3px] border-ink sm:rounded-[22px] ${i ? "mt-16" : "mt-8"}`} />
@@ -139,7 +159,7 @@ function Sampul({ p }: { p: Proyek }) {
       ) : (
         <Image src={p.layar[0].src} alt={p.layar[0].alt} width={1600} height={1000} sizes="(min-width:760px) 520px, 90vw" className="mt-8 h-auto w-[86%] self-start rounded-t-[14px]" />
       )}
-    </div>
+    </span>
   );
 }
 
@@ -151,30 +171,43 @@ export function ProyekSection() {
       <div className={`${wrap} flex flex-col gap-12 py-16 sm:py-[104px]`}>
         <div className="flex max-w-[680px] flex-col gap-4">
           <h2 id="proyek-title" className={`rv ${h2}`}>Yang pernah aku bikin.</h2>
-          <p className="m-0 text-lg leading-relaxed text-mutd">Buka salah satu buat lihat cerita, fitur, dan kodenya.</p>
+          <p className="m-0 text-lg leading-relaxed text-mutd">Dari aplikasi buat perusahaan sampai proyek hackathon. Buka salah satu buat lihat detailnya.</p>
         </div>
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-          {proyek.map((p, i) => (
-            <Link key={p.slug} href={`/proyek/${p.slug}`} style={delay(i % 2)} className={`rv cardfx dark flex flex-col overflow-hidden rounded-[26px] border-2 border-bd bg-card ${rot[i % 4]}`}>
-              <Sampul p={p} />
-              <span className="flex flex-1 flex-col gap-3 p-6 sm:p-[30px]">
-                <span className="self-start rounded-full bg-cy px-3.5 py-1.5 text-[13px] font-bold text-ink">{p.kategori}</span>
-                <h3 className="font-display m-0 text-[32px] leading-tight font-extrabold">{p.nama}</h3>
-                <span className="leading-relaxed text-mutd">{p.ringkas}</span>
-                <span className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <span className="text-[15px] font-bold text-cy">Lihat ceritanya</span>
-                  <span className="flex gap-2" aria-hidden="true">
-                    {p.stack.filter((s) => s.logo).map((s) => (
-                      <span key={s.nama} className="flex size-10 items-center justify-center rounded-xl bg-white"><ToolLogo name={s.logo!} /></span>
-                    ))}
-                  </span>
-                </span>
-              </span>
-            </Link>
-          ))}
+          {proyek.filter((p) => p.utama).map((p, i) => <KartuProyek key={p.slug} p={p} i={i} lebar={i === 0} />)}
+        </div>
+        <h3 className="rv font-display m-0 mt-4 text-[clamp(28px,3.6vw,42px)] leading-tight font-extrabold">Proyek lainnya</h3>
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {proyek.filter((p) => !p.utama).map((p, i) => <KartuProyek key={p.slug} p={p} i={i} kecil />)}
         </div>
       </div>
     </section>
+  );
+}
+
+function KartuProyek({ p, i, kecil = false, lebar = false }: { p: Proyek; i: number; kecil?: boolean; lebar?: boolean }) {
+  return (
+    <Link href={`/proyek/${p.slug}`} style={delay(i % 3)} className={`rv cardfx dark flex flex-col overflow-hidden rounded-[26px] border-2 border-bd bg-card ${lebar ? "rotate-[-0.5deg] md:col-span-2 md:flex-row" : rot[i % 4]}`}>
+      <span className={lebar ? "flex md:w-1/2 md:[&>span]:aspect-auto" : "flex"}><Sampul p={p} kecil={kecil} /></span>
+      <span className={`flex flex-1 flex-col gap-3 p-6 ${kecil ? "" : "sm:p-[30px]"} ${lebar ? "md:justify-center md:p-12" : ""}`}>
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] font-semibold text-mutd">
+          <span className="rounded-full bg-cy px-3.5 py-1.5 text-[13px] font-bold text-ink">{p.kategori}</span>
+          {p.waktu}
+        </span>
+        <span role="heading" aria-level={kecil ? 4 : 3} className={`font-display leading-tight font-extrabold ${kecil ? "text-[26px]" : "text-[32px]"}`}>{p.nama}</span>
+        <span className="leading-relaxed text-mutd">{p.ringkas}</span>
+        <span className={`flex flex-wrap items-center justify-between gap-4 pt-2 ${lebar ? "" : "mt-auto"}`}>
+          <span className="text-[15px] font-bold text-cy">Lihat detailnya</span>
+          {!kecil && p.layar.length > 0 && (
+            <span className="flex gap-2" aria-hidden="true">
+              {p.stack.filter((x) => x.logo).map((x) => (
+                <span key={x.nama} className="flex size-10 items-center justify-center rounded-xl bg-white"><ToolLogo name={x.logo!} /></span>
+              ))}
+            </span>
+          )}
+        </span>
+      </span>
+    </Link>
   );
 }
 
@@ -190,12 +223,12 @@ export function Tentang() {
       <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5">
         <h2 id="tentang-title" className="rv font-display m-0 text-[clamp(32px,5vw,60px)] leading-[1.02] font-extrabold">Halo, aku Akhdan.</h2>
         <p className="m-0 text-lg leading-[1.7] text-mut">
-          Aku suka bikin aplikasi yang benar-benar kepakai, bukan cuma jalan di laptop sendiri. Belakangan paling
-          sering ngerjain Android dengan Kotlin dan fitur AI di dalamnya.
+          Software engineer dari Karawang yang fokus di aplikasi mobile dan integrasi AI. Aku ikut membangun aplikasi
+          Android yang mendiagnosis penyakit kakao dengan deep learning, dari sisi aplikasi, backend, sampai dashboard adminnya.
         </p>
         <p className="m-0 text-lg leading-[1.7] text-mut">
-          Selain ngoding, aku ngajar coding dan AI ke pelajar sampai tim perusahaan. Dari situ juga aku mulai
-          membangun rintiskode.
+          Aku juga ngajar coding dan AI ke siswa SMP dan SMA, serta ngasih training generative AI ke tim perusahaan.
+          Bahasa yang aku pakai: {bahasa}.
         </p>
         <a href={rintiskode} className="flex items-center gap-2.5 self-start rounded-2xl bg-vio px-6 py-4 text-base font-bold text-white">
           <BrandMark size={24} />
@@ -208,9 +241,9 @@ export function Tentang() {
 
 export function Perjalanan() {
   return (
-    <section id="perjalanan" className="bg-lil" aria-labelledby="perjalanan-title">
+    <section id="pengalaman" className="bg-lil" aria-labelledby="perjalanan-title">
       <div className={`${wrap} grid grid-cols-1 gap-10 py-16 sm:py-[104px] lg:grid-cols-[1fr_1.6fr]`}>
-        <h2 id="perjalanan-title" className={`${h2} self-start lg:sticky lg:top-10`}>Perjalanan sejauh ini.</h2>
+        <h2 id="perjalanan-title" className={`${h2} self-start lg:sticky lg:top-10`}>Pengalaman kerja.</h2>
         <ol className="road m-0 flex list-none flex-col gap-4 p-0">
           {perjalanan.map((s) => (
             <li key={s.peran + s.tempat} className="relative flex gap-4 sm:gap-6">
@@ -219,7 +252,9 @@ export function Perjalanan() {
                 <span className="self-start rounded-full bg-lil2 px-3 py-1 text-sm font-bold text-ink">{s.waktu}</span>
                 <h3 className="font-display m-0 mt-1 text-2xl leading-tight font-extrabold">{s.peran}</h3>
                 <span className="font-bold text-vio">{s.tempat}</span>
-                <p className="m-0 leading-relaxed text-mut">{s.isi}</p>
+                <ul className="m-0 flex list-none flex-col gap-2 p-0 leading-relaxed text-mut">
+                  {s.poin.map((x) => <li key={x} className="flex gap-3"><span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-vio" />{x}</li>)}
+                </ul>
               </div>
             </li>
           ))}
@@ -268,25 +303,49 @@ export function Stack() {
   );
 }
 
-const daftar = [
-  { judul: "Sertifikat", items: sertifikat, box: "bg-lil", sub: "text-mut", garis: "border-[#d9d2f7]" },
+const lain = [
   { judul: "Penghargaan", items: penghargaan, box: "bg-cy", sub: "text-ink", garis: "border-ink/20" },
-  { judul: "Komunitas", items: komunitas, box: "bg-ink text-white", sub: "text-mutd", garis: "border-white/20" },
+  { judul: "Organisasi", items: organisasi, box: "bg-ink text-white", sub: "text-mutd", garis: "border-white/20" },
 ];
 
 export function Pencapaian() {
   return (
-    <section className={`${wrap} flex flex-col gap-11 pt-16 sm:pt-[104px]`} aria-labelledby="pencapaian-title">
-      <h2 id="pencapaian-title" className={`rv ${h2}`}>Sertifikat dan lainnya.</h2>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        {daftar.map((d, i) => (
-          <div key={d.judul} style={delay(i)} className={`rv cardfx flex flex-col gap-5 rounded-[28px] p-7 sm:p-8 ${d.box}`}>
-            <h3 className="font-display m-0 text-[32px] leading-tight font-extrabold">{d.judul}</h3>
+    <section className={`${wrap} flex flex-col gap-16 py-16 sm:py-[104px]`} aria-label="Pendidikan, sertifikat, penghargaan, dan organisasi">
+      <div className="flex flex-col gap-8">
+        <h2 className={`rv ${h2}`}>Pendidikan.</h2>
+        <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-2">
+          {pendidikan.map((x, i) => (
+            <li key={x.nama} style={delay(i)} className="rv cardfx flex flex-col gap-2 rounded-[28px] bg-lil p-7 sm:p-8">
+              <span className="self-start rounded-full bg-lil2 px-3 py-1 text-sm font-bold">{x.waktu}</span>
+              <h3 className="font-display m-0 mt-1 text-[26px] leading-tight font-extrabold">{x.nama}</h3>
+              <p className="m-0 text-[17px] text-mut">{x.isi}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-col gap-8">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <h2 className={`rv ${h2}`}>Sertifikat.</h2>
+          <a href={semuaSertifikat} {...luar} className="rounded-2xl bg-ink px-6 py-4 text-base font-bold text-white">Lihat 50+ sertifikat di LinkedIn</a>
+        </div>
+        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {sertifikat.map((x, i) => (
+            <li key={x.nama} style={delay(i % 3)} className="rv cardfx flex flex-col gap-1.5 rounded-[20px] border-2 border-line bg-white p-5">
+              {x.href ? <a href={x.href} {...luar} className="leading-snug font-bold underline decoration-[#CFC4FF] decoration-2 underline-offset-4">{x.nama}</a> : <span className="leading-snug font-bold">{x.nama}</span>}
+              <span className="text-[15px] text-mut">{x.oleh}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {lain.map((d, i) => (
+          <div key={d.judul} style={delay(i)} className={`rv cardfx flex flex-col gap-5 rounded-[28px] p-7 sm:p-9 ${d.box}`}>
+            <h2 className="font-display m-0 text-[36px] leading-tight font-extrabold">{d.judul}</h2>
             <ul className="m-0 flex list-none flex-col gap-4 p-0">
-              {d.items.map((x: { nama: string; oleh: string; href?: string }) => (
+              {d.items.map((x) => (
                 <li key={x.nama} className={`flex flex-col gap-1 border-t-2 pt-4 ${d.garis}`}>
-                  {x.href ? <a href={x.href} {...luar} className="leading-snug font-bold underline decoration-2 underline-offset-4">{x.nama}</a> : <span className="leading-snug font-bold">{x.nama}</span>}
-                  <span className={`text-[15px] ${d.sub}`}>{x.oleh}</span>
+                  <span className="leading-snug font-bold">{x.nama}</span>
+                  <span className={`text-[15px] leading-relaxed ${d.sub}`}>{x.oleh}</span>
                 </li>
               ))}
             </ul>

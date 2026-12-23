@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolLogo } from "@/components/icons";
-import { wrap } from "@/components/sections";
+import { SampulLogo, wrap } from "@/components/sections";
 import { proyek } from "@/content/data";
 
 const judul = "font-display m-0 text-[clamp(28px,4vw,40px)] leading-[1.05] font-extrabold";
@@ -30,15 +30,21 @@ export default async function Halaman({ params }: Props) {
     <article>
       <div className="bg-vio text-white">
         <div className={`${wrap} flex flex-col gap-5 pt-8 pb-16 sm:pt-12 sm:pb-20`}>
-          <span className="self-start rounded-full bg-ink px-3.5 py-1.5 text-sm font-bold">{p.kategori}</span>
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold">
+            <span className="rounded-full bg-ink px-3.5 py-1.5 text-sm font-bold">{p.kategori}</span>
+            {p.waktu}
+          </span>
           <h1 className="hero-h1 font-display m-0 text-[clamp(44px,7vw,92px)] leading-[0.96] font-extrabold">{p.nama}</h1>
           <p className="m-0 max-w-[640px] text-lg leading-[1.6] sm:text-xl">{p.ringkas}</p>
-          <div className="flex flex-wrap items-center gap-3">
+          {p.peran && <p className="m-0 font-bold">{p.peran}</p>}
+          {p.tautan.length > 0 && <div className="flex flex-wrap items-center gap-3">
             {p.tautan.map((t, n) => (
               <a key={t.href} href={t.href} target="_blank" rel="noopener noreferrer" className={`rounded-2xl px-7 text-lg font-bold ${n === 0 ? "bg-cy py-[18px] text-ink" : "border-2 border-white/60 py-4"}`}>{t.label}</a>
             ))}
-          </div>
-          {p.bentuk === "hp" ? (
+          </div>}
+          {p.layar.length === 0 ? (
+            <div className="mt-8"><SampulLogo p={p} ukuran="besar" /></div>
+          ) : p.bentuk === "hp" ? (
             <ul className={`m-0 mt-8 grid list-none gap-4 p-0 sm:gap-6 ${p.layar.length > 1 ? "grid-cols-2 lg:grid-cols-4" : "max-w-[300px]"}`}>
               {p.layar.map((l) => (
                 <li key={l.src}><Image src={l.src} alt={l.alt} width={720} height={1561} sizes="(min-width:1024px) 270px, 45vw" className="h-auto w-full rounded-[22px] border-4 border-ink shadow-[0_24px_48px_rgba(21,17,46,0.35)]" /></li>
@@ -54,24 +60,22 @@ export default async function Halaman({ params }: Props) {
           {p.catatan && <p className="m-0 text-base">{p.catatan}</p>}
         </div>
       </div>
-      <div className={`${wrap} grid grid-cols-1 gap-12 py-16 sm:py-24 lg:grid-cols-[1.3fr_1fr]`}>
+      <div className={`${wrap} grid grid-cols-1 gap-12 py-16 sm:py-24 lg:grid-cols-[1.5fr_1fr]`}>
         <div className="flex flex-col gap-5">
-          <h2 className={judul}>Ceritanya</h2>
-          {p.cerita.map((c) => <p key={c} className="m-0 text-lg leading-[1.7] text-mut">{c}</p>)}
-          <h2 className={`${judul} mt-6`}>Dibangun dengan</h2>
-          <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
-            {p.stack.map((s) => <li key={s.nama} className={`tchip ${s.logo ? "" : "txt"}`}>{s.logo && <ToolLogo name={s.logo} />}{s.nama}</li>)}
-          </ul>
-        </div>
-        <div className="flex flex-col gap-5">
-          <h2 className={judul}>Yang bisa dilakukan</h2>
+          <h2 className={judul}>Yang dikerjakan</h2>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
-            {p.fitur.map((f) => (
+            {p.poin.map((f) => (
               <li key={f} className="rv flex gap-3 rounded-2xl bg-lil p-5 text-[17px] leading-relaxed">
                 <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 rounded-full bg-vio" />
                 {f}
               </li>
             ))}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-5">
+          <h2 className={judul}>Dibangun dengan</h2>
+          <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+            {p.stack.map((s) => <li key={s.nama} className={`tchip ${s.logo ? "" : "txt"}`}>{s.logo && <ToolLogo name={s.logo} />}{s.nama}</li>)}
           </ul>
         </div>
       </div>

@@ -9,7 +9,6 @@ export default function Home() {
       <Tentang />
       <Perjalanan />
       <Pencapaian />
-      <div className="h-16 sm:h-[104px]" />
       <Stack />
       <Kontak />
     </>
