@@ -42,7 +42,7 @@ const cardPos = [
   "top-0 left-[205px] z-[2] rotate-[5deg] bg-white text-ink",
   "top-[150px] left-[365px] z-[3] rotate-[-3deg] bg-cy text-ink",
 ];
-const heroProyek = ["skytrack", "siagamagma", "quiz-blast"].map((s) => proyek.find((p) => p.slug === s)!);
+const heroProyek = ["ai-kakao", "kakao-lens", "siagamagma"].map((s) => proyek.find((p) => p.slug === s)!);
 
 export function Hero() {
   return (
