@@ -1,63 +1,314 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-overpass), "Helvetica Neue", Arial, sans-serif;
-  --color-ink: #14213d;
-  --color-sub: #4a5876;
-  --color-sky: #e6eefb;
-  --color-line: #c9d5ea;
   --color-vio: #6e4bff;
+  --color-ink: #15112e;
+  --color-lil: #f4f1ff;
+  --color-lil2: #e9e4ff;
+  --color-cy: #3be3ff;
+  --color-mut: #4a4570;
+  --color-mutd: #c9c2f2;
+  --color-card: #1f1945;
+  --color-bd: #2e2760;
+  --color-line: #e6e1fa;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { background: #fff; color: var(--color-ink); font-size: 18px; line-height: 1.6; }
-  h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
-  p { text-wrap: pretty; }
-  :focus-visible { outline: 3px solid #1463df; outline-offset: 3px; border-radius: 6px; }
-  .gelap :focus-visible { outline-color: #fff; }
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+input::placeholder {
+  color: #7a7499;
+}
 }
 
-.lewati { position: absolute; left: 16px; top: -80px; z-index: 50; background: #14213d; color: #fff; padding: 12px 18px; border-radius: 8px; }
-.lewati:focus { top: 12px; }
-
-.tombol { display: inline-flex; min-height: 52px; align-items: center; gap: 10px; border-radius: 8px; padding: 4px 24px 0; font-weight: 700; transition: transform 0.2s; }
-.tombol:hover { transform: translateY(-2px); }
-
-/* Kode jalur: lingkaran berisi huruf seperti di papan stasiun */
-.kode { display: inline-flex; flex: none; align-items: center; justify-content: center; border-radius: 99px; font-weight: 800; line-height: 1; padding-top: 0.14em; }
-
-/* Kereta yang lewat di peta */
-.kereta { offset-rotate: auto; animation: jalan linear infinite; }
-@keyframes jalan { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-.rel { stroke-dasharray: 1; stroke-dashoffset: 0; animation: gambar 1.6s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-@keyframes gambar { from { stroke-dashoffset: 1; } }
-.kereta-hp { animation: lewat linear infinite; }
-@keyframes lewat { from { left: -28px; } to { left: 100%; } }
-
-.stasiun { transition: opacity 0.2s; }
-.stasiun circle, .stasiun rect.pil { transition: stroke-width 0.2s; }
-.stasiun:hover circle, .stasiun:focus-visible circle, .stasiun:hover rect.pil { stroke-width: 9; }
-.stasiun:hover text { text-decoration: underline; }
-
-.kartu img { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.kartu:hover img { transform: translateY(-10px); }
-.logo-item img { transition: transform 0.25s; }
-.logo-item:hover img { transform: translateY(-3px) scale(1.12); }
-
-/* Kartu naik sedikit saat masuk layar. Tanpa opacity, supaya isi selalu terbaca. */
-@supports (animation-timeline: view()) {
-  .naik { animation: naik linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-  @keyframes naik { from { translate: 0 48px; } }
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.018em;
 }
 
-.jeda { display: inline-flex; min-height: 44px; cursor: pointer; align-items: center; gap: 10px; border-radius: 8px; padding: 2px 14px 0; font-size: 16px; font-weight: 700; background: #fff; color: var(--color-ink); border: 2px solid #8492b0; }
-.jeda input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.jeda:has(:focus-visible) { outline: 3px solid #1463df; outline-offset: 3px; }
-html[data-jeda] *, html[data-jeda] *::before { animation-play-state: paused !important; }
+/* ---------- Aksesibilitas ---------- */
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 700;
+}
+.skip:focus {
+  top: 16px;
+}
+main:focus {
+  outline: none;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+label:has(input:focus-visible) {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 7px var(--color-cy);
+  border-radius: 12px;
+}
 
+/* ---------- Logo tools ---------- */
+.lg {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- Hero ---------- */
+.hero-h1 {
+  animation: rk-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hchip {
+  animation: rk-bob 3.2s ease-in-out infinite;
+}
+.hchip:nth-child(2) { animation-delay: -0.6s; }
+.hchip:nth-child(3) { animation-delay: -1.2s; }
+.hchip:nth-child(4) { animation-delay: -1.8s; }
+.hchip:nth-child(5) { animation-delay: -2.4s; }
+.hchip:hover .lg {
+  transform: scale(1.3) rotate(-12deg);
+}
+.hcard {
+  animation:
+    rk-drop 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) both,
+    rk-float 5s ease-in-out 0.8s infinite;
+  transition: scale 0.3s ease;
+}
+.hcard:nth-child(2) {
+  animation-delay: 0.12s, 0.92s;
+  animation-duration: 0.8s, 6s;
+}
+.hcard:nth-child(3) {
+  animation-delay: 0.24s, 1.04s;
+  animation-duration: 0.8s, 5.5s;
+}
+.hcard:hover {
+  scale: 1.06;
+  z-index: 5 !important;
+}
+.hpill {
+  animation: rk-float 4s ease-in-out infinite;
+  transition: scale 0.25s;
+}
+.hpill:hover { scale: 1.06; }
+.hpill:hover svg { animation: rk-wiggle 0.5s ease; }
+
+/* ---------- Kartu ---------- */
+.cardfx {
+  transition:
+    opacity 0.7s ease,
+    translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.cardfx:hover {
+  translate: 0 -10px;
+  scale: 1.025;
+  box-shadow: 0 26px 50px rgba(46, 39, 96, 0.22);
+}
+.cardfx.dark:hover {
+  box-shadow:
+    0 0 0 2px var(--color-vio),
+    0 24px 60px rgba(110, 75, 255, 0.45);
+}
+.cardfx.dashed:hover { border-color: var(--color-vio); }
+.photo {
+  animation: rk-sway 7s ease-in-out infinite;
+  transition: scale 0.35s, opacity 0.7s ease;
+}
+.photo:hover { scale: 1.03; }
+.cta-glow {
+  background-image:
+    radial-gradient(circle at var(--gx, 20%) 30%, rgba(110, 75, 255, 0.55), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(59, 227, 255, 0.22), transparent 40%);
+  animation: rk-glow 9s ease-in-out infinite alternate;
+}
+@property --gx {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 20%;
+}
+.soc {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.soc:hover { transform: translateY(-5px) rotate(-8deg); }
+.soc svg { transition: transform 0.3s; }
+.soc:hover svg { transform: scale(1.15); }
+.lg-btn svg { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.lg-btn:hover svg { transform: rotate(-14deg) scale(1.15); }
+
+/* Muncul saat discroll. Kelas .rv-ready dipasang oleh JavaScript,
+   jadi kalau JS mati semua konten tetap tampil. */
+.rv-ready .rv {
+  transition:
+    opacity 0.7s ease var(--d, 0s),
+    translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s),
+    scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+}
+.rv-ready .cardfx.is-in {
+  transition:
+    translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.rv-ready .photo.is-in { transition: scale 0.35s; }
+.rv-ready .rv:not(.is-in) {
+  opacity: 0;
+  translate: 0 48px;
+  scale: 0.96;
+}
+
+/* ---------- Stack marquee ---------- */
+.tchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  box-shadow:
+    0 1px 0 var(--color-line),
+    0 6px 16px rgba(46, 39, 96, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.tchip:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 1px 0 var(--color-line),
+    0 14px 26px rgba(46, 39, 96, 0.14);
+}
+.tchip:hover .lg { transform: scale(1.25) rotate(-10deg); }
+.tchip.txt {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #d9d2f7;
+  color: var(--color-mut);
+  font-weight: 600;
+}
+.track-wrap {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  padding: 8px 0;
+  animation: rk-marquee var(--dur, 40s) linear infinite;
+}
+.track.rev { animation-direction: reverse; }
+.track-wrap:hover .track { animation-play-state: paused; }
+
+/* ---------- Tombol jeda ---------- */
+.pausebtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #d9d2f7;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-ink);
+  cursor: pointer;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.pausebtn input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pb-ico {
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(90deg, var(--color-vio) 0 35%, transparent 35% 65%, var(--color-vio) 65%);
+}
+.pausebtn:has(input:checked) { background: var(--color-ink); color: #fff; }
+.pausebtn:has(input:checked) .pb-ico {
+  background: var(--color-cy);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+html[data-paused] *,
+html[data-paused] *::before,
+html[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes rk-rise { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
+@keyframes rk-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes rk-drop { from { opacity: 0; translate: 0 -60px; } to { opacity: 1; translate: 0 0; } }
+@keyframes rk-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@keyframes rk-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -14deg; } 75% { rotate: 12deg; } }
+@keyframes rk-sway { 0%, 100% { rotate: 0deg; translate: 0 0; } 50% { rotate: 1.5deg; translate: 0 -8px; } }
+@keyframes rk-glow { from { --gx: 15%; } to { --gx: 70%; } }
+@keyframes rk-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 6px)); } }
+
+/* ---------- Garis perjalanan ---------- */
+.road { position: relative; }
+.road::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 40px;
+  bottom: 60px;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(#cfc4ff, var(--color-vio), #cfc4ff) 0 0 / 100% 200%;
+  animation: road 5s linear infinite;
+}
+@keyframes road { from { background-position: 0 200%; } to { background-position: 0 0; } }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .hstage {
+    zoom: 0.62;
+    width: 575px;
+    max-width: none;
+    margin: 0 auto;
+    flex-basis: 100% !important;
+  }
+  .stack-row { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 420px) {
+  .hstage { zoom: 0.56; }
+}
+
+/* ---------- Gerak dikurangi ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before { animation: none !important; transition: none !important; }
-  .kereta, .kereta-hp, .jeda { display: none; }
+  .hero-h1, .hchip, .hcard, .hpill, .photo, .cta-glow, .track, .road::before { animation: none !important; }
+  .track { flex-wrap: wrap; width: auto; }
+  .track .dup { display: none; }
+  .rv-ready .rv:not(.is-in) { opacity: 1; translate: none; scale: none; }
+  .lg, .tchip, .soc, .soc svg, .lg-btn svg, .cardfx, .photo, .hcard, .hpill { transition: none; }
 }
+

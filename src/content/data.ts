@@ -2,7 +2,7 @@
 
 export const profil = {
   nama: "Akhdan Shalahudin",
-  singkat: "Software developer yang bikin aplikasi mobile, web, dan AI. Di sela itu, aku juga ngajar.",
+  singkat: "Aku Akhdan, software developer. Sehari-hari bikin aplikasi mobile, web, dan AI, plus ngajar coding.",
   deskripsi: "Portofolio Akhdan Shalahudin, software developer dan pengajar: aplikasi mobile, web, dan AI.",
   // Email dan WhatsApp diisi lewat environment variable, tidak ditulis di kode. Kosong = tombolnya tidak tampil.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
@@ -18,20 +18,10 @@ export const url = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "http://localhost:3000";
 
-export type Jalur = "web" | "mobile" | "ai" | "ngajar";
-
-export const jalur: Record<Jalur, { kode: string; nama: string; warna: string; teks: string }> = {
-  web: { kode: "W", nama: "Web", warna: "#1463DF", teks: "#FFFFFF" },
-  mobile: { kode: "M", nama: "Mobile", warna: "#D92B3A", teks: "#FFFFFF" },
-  ai: { kode: "A", nama: "AI", warna: "#0A7D52", teks: "#FFFFFF" },
-  ngajar: { kode: "N", nama: "Ngajar", warna: "#F6A609", teks: "#14213D" },
-};
-
 export type Layar = { src: string; alt: string };
 export type Proyek = {
   slug: string;
   nama: string;
-  jalur: Jalur;
   kategori: string;
   ringkas: string;
   cerita: string[];
@@ -48,7 +38,6 @@ export const proyek: Proyek[] = [
   {
     slug: "siagamagma",
     nama: "SiagaMagma",
-    jalur: "mobile",
     kategori: "Aplikasi Android",
     ringkas: "Info gunung api, gempa bumi, dan gerakan tanah dalam satu aplikasi. Masuk 10 besar MAGMA API Hack 2026.",
     cerita: [
@@ -78,13 +67,12 @@ export const proyek: Proyek[] = [
       { src: "/proyek/siagamagma-gempa.webp", alt: "Daftar kajian gempa bumi beserta magnitudo dan kedalaman" },
     ],
     bentuk: "hp",
-    latar: "#0E7C7B",
+    latar: "#3BE3FF",
     catatan: "Tangkapan layar memakai data contoh. SiagaMagma bukan kanal peringatan resmi PVMBG.",
   },
   {
     slug: "skytrack",
     nama: "SkyTrack",
-    jalur: "mobile",
     kategori: "Aplikasi mobile",
     ringkas: "Aplikasi cuaca dengan prakiraan 5 hari, kota favorit, dan jurnal cuaca pribadi.",
     cerita: [
@@ -105,12 +93,11 @@ export const proyek: Proyek[] = [
     tautan: [{ label: "Lihat kode", href: "https://github.com/akhdansh1/skytrack" }],
     layar: [{ src: "/proyek/skytrack-beranda.webp", alt: "Beranda SkyTrack: suhu 32 derajat, kelembapan, angin, dan prakiraan 5 hari" }],
     bentuk: "hp",
-    latar: "#2C2A5B",
+    latar: "#6E4BFF",
   },
   {
     slug: "talentflow",
     nama: "TalentFlow",
-    jalur: "web",
     kategori: "Aplikasi web",
     ringkas: "Prototipe perencanaan tenaga kerja buat tim HR: lihat kekurangan orang per divisi dan coba skenario rekrutmen.",
     cerita: [
@@ -139,13 +126,12 @@ export const proyek: Proyek[] = [
       { src: "/proyek/talentflow-karyawan.webp", alt: "Halaman data karyawan TalentFlow berisi keahlian dan masa kerja" },
     ],
     bentuk: "desktop",
-    latar: "#1E3A8A",
+    latar: "#8468FF",
     catatan: "Semua angka dan nama di tangkapan layar adalah data contoh.",
   },
   {
     slug: "quiz-blast",
     nama: "Quiz Blast",
-    jalur: "web",
     kategori: "Aplikasi web",
     ringkas: "Kuis bareng secara langsung lewat kode ruangan, dengan papan skor yang bergerak real time.",
     cerita: [
@@ -169,97 +155,53 @@ export const proyek: Proyek[] = [
     ],
     layar: [{ src: "/proyek/quizblast-awal.webp", alt: "Halaman awal Quiz Blast dengan pilihan jadi pembawa acara atau peserta" }],
     bentuk: "desktop",
-    latar: "#4A1A6B",
+    latar: "#3BE3FF",
   },
 ];
 
-export const perjalanan: { waktu: string; peran: string; tempat: string; isi: string; jalur: Jalur[] }[] = [
+export const perjalanan: { waktu: string; peran: string; tempat: string; isi: string }[] = [
   {
     waktu: "Jul 2026 – sekarang",
     peran: "Master Teacher Coding & AI",
     tempat: "Kalananti by Ruangguru, freelance",
     isi: "Ngajar MIT App Inventor buat anak SMP dan Python buat anak SMA.",
-    jalur: ["ngajar"],
   },
   {
     waktu: "Apr – Des 2026",
     peran: "Mobile Developer, magang",
     tempat: "Berau Coal",
     isi: "Bikin aplikasi Android untuk mengenali penyakit tanaman kakao dari foto.",
-    jalur: ["mobile", "ai"],
   },
   {
     waktu: "Sep – Des 2025",
     peran: "Mobile Developer, magang",
     tempat: "PT Trisurya Solusindo Utama (T-Connect)",
     isi: "Bikin aplikasi timbangan digital yang tersambung ke perangkat IoT.",
-    jalur: ["mobile"],
   },
   {
     waktu: "Jul 2025 – sekarang",
     peran: "Corporate Trainer & Software Engineer",
     tempat: "Eduprima Education Group, freelance",
     isi: "Ngasih training AI buat tim perusahaan dan menyusun materinya.",
-    jalur: ["ai", "ngajar"],
   },
   {
     waktu: "Jul 2024 – sekarang",
     peran: "Junior Software Engineer",
     tempat: "Google for Developers",
     isi: "Ikut mengembangkan proyek web dan mobile di program Google for Developers.",
-    jalur: ["web", "mobile"],
   },
   {
     waktu: "Jul 2024 – Jan 2025",
     peran: "Community Manager, magang",
     tempat: "PT Renjana Sinergi Indonesia",
     isi: "Mengelola komunitas online dan media sosial.",
-    jalur: [],
   },
   {
     waktu: "2023 – sekarang",
     peran: "Informatika",
     tempat: "Institut Teknologi Sains Bandung (ITSB)",
     isi: "Belajar rekayasa perangkat lunak dan AI, sambil aktif di komunitas kampus.",
-    jalur: ["web", "mobile", "ai"],
   },
-];
-
-export const keahlian: { jalur: Jalur; items: { nama: string; logo?: string }[] }[] = [
-  {
-    jalur: "web",
-    items: [
-      { nama: "TypeScript", logo: "typescript" },
-      { nama: "React", logo: "react" },
-      { nama: "Next.js", logo: "nextjs" },
-      { nama: "Tailwind CSS", logo: "tailwindcss" },
-      { nama: "Laravel", logo: "laravel" },
-      { nama: "Node.js", logo: "nodejs" },
-      { nama: "PostgreSQL", logo: "postgresql" },
-    ],
-  },
-  {
-    jalur: "mobile",
-    items: [
-      { nama: "Kotlin", logo: "kotlin" },
-      { nama: "Jetpack Compose", logo: "jetpackcompose" },
-      { nama: "React Native", logo: "reactnative" },
-      { nama: "Expo", logo: "expo" },
-      { nama: "Flutter", logo: "flutter" },
-      { nama: "Firebase", logo: "firebase" },
-    ],
-  },
-  {
-    jalur: "ai",
-    items: [
-      { nama: "Python", logo: "python" },
-      { nama: "FastAPI", logo: "fastapi" },
-      { nama: "YOLO", logo: "yolo" },
-      { nama: "Gemini", logo: "gemini" },
-      { nama: "Google Colab", logo: "googlecolab" },
-    ],
-  },
-  { jalur: "ngajar", items: [{ nama: "Coding buat pemula" }, { nama: "AI & prompt engineering" }, { nama: "Training tim perusahaan" }] },
 ];
 
 export const sertifikat = [
@@ -279,4 +221,137 @@ export const komunitas = [
   { nama: "Dicoding Community Network", oleh: "Community Lead ITSB" },
   { nama: "Himpunan Mahasiswa Informatika ITSB", oleh: "Ketua Divisi Kewirausahaan" },
   { nama: "GDG Jakarta", oleh: "Anggota" },
+];
+
+export const bidang = [
+  { judul: "Mobile", isi: "Aplikasi Android native dengan Kotlin, atau lintas platform dengan React Native dan Flutter.", tone: "lilac" },
+  { judul: "Web", isi: "Website dan sistem digital, dari tampilan sampai API dan database.", tone: "cyan" },
+  { judul: "AI", isi: "Deteksi objek dari foto, model yang jalan di HP, dan fitur AI di dalam aplikasi.", tone: "ink" },
+] as const;
+
+export const heroChips = [
+  { logo: "kotlin", name: "Kotlin" },
+  { logo: "flutter", name: "Flutter" },
+  { logo: "react", name: "React" },
+  { logo: "laravel", name: "Laravel" },
+  { logo: "python", name: "Python" },
+];
+
+export type StackItem = { name: string; logo?: string };
+export type StackRow = { label: string; duration: number; items: StackItem[] };
+
+// `logo` = nama file di public/logos (logo resmi). Tanpa `logo` = tampil sebagai chip teks,
+// dipakai untuk konsep atau tools yang belum punya logo resmi di sini.
+export const stack: StackRow[] = [
+  {
+    label: "Bahasa pemrograman",
+    duration: 38,
+    items: [
+      { name: "Kotlin", logo: "kotlin" },
+      { name: "Java", logo: "java" },
+      { name: "Dart", logo: "dart" },
+      { name: "JavaScript", logo: "javascript" },
+      { name: "TypeScript", logo: "typescript" },
+      { name: "Python", logo: "python" },
+      { name: "PHP", logo: "php" },
+      { name: "SQL" },
+    ],
+  },
+  {
+    label: "Mobile",
+    duration: 46,
+    items: [
+      { name: "Android", logo: "android" },
+      { name: "Jetpack Compose", logo: "jetpackcompose" },
+      { name: "Flutter", logo: "flutter" },
+      { name: "React Native", logo: "reactnative" },
+      { name: "Expo", logo: "expo" },
+      { name: "MVVM" },
+      { name: "CameraX" },
+      { name: "ML Kit" },
+      { name: "Room" },
+      { name: "WorkManager" },
+      { name: "Retrofit" },
+    ],
+  },
+  {
+    label: "Web frontend",
+    duration: 34,
+    items: [
+      { name: "React", logo: "react" },
+      { name: "Next.js", logo: "nextjs" },
+      { name: "Vite", logo: "vitejs" },
+      { name: "Tailwind CSS", logo: "tailwindcss" },
+      { name: "HTML", logo: "html5" },
+      { name: "CSS", logo: "css3" },
+    ],
+  },
+  {
+    label: "Backend",
+    duration: 38,
+    items: [
+      { name: "Node.js", logo: "nodejs" },
+      { name: "Express", logo: "express" },
+      { name: "FastAPI", logo: "fastapi" },
+      { name: "Flask", logo: "flask" },
+      { name: "Laravel", logo: "laravel" },
+      { name: "JWT Authentication", logo: "jwt" },
+      { name: "REST API Design" },
+    ],
+  },
+  {
+    label: "Database & cloud",
+    duration: 50,
+    items: [
+      { name: "PostgreSQL", logo: "postgresql" },
+      { name: "PostGIS" },
+      { name: "MySQL", logo: "mysql" },
+      { name: "SQLite", logo: "sqlite" },
+      { name: "Firebase", logo: "firebase" },
+      { name: "Firestore" },
+      { name: "Supabase", logo: "supabase" },
+      { name: "Google Cloud", logo: "googlecloud" },
+      { name: "Microsoft Azure", logo: "azure" },
+      { name: "Cloudflare", logo: "cloudflare" },
+      { name: "Cloudflare Workers", logo: "cloudflareworkers" },
+      { name: "Cloudflare Tunnel" },
+    ],
+  },
+  {
+    label: "Tools",
+    duration: 50,
+    items: [
+      { name: "Git", logo: "git" },
+      { name: "GitHub", logo: "github" },
+      { name: "Docker Compose", logo: "docker" },
+      { name: "Nginx", logo: "nginx" },
+      { name: "VS Code", logo: "vscode" },
+      { name: "Android Studio", logo: "androidstudio" },
+      { name: "Postman", logo: "postman" },
+      { name: "Figma", logo: "figma" },
+      { name: "Vercel", logo: "vercel" },
+      { name: "NocoBase" },
+      { name: "Google Colab", logo: "googlecolab" },
+      { name: "Tailscale", logo: "tailscale" },
+    ],
+  },
+  {
+    label: "AI & data",
+    duration: 56,
+    items: [
+      { name: "Gemini API", logo: "gemini" },
+      { name: "YOLO", logo: "yolo" },
+      { name: "Machine Learning" },
+      { name: "Computer Vision" },
+      { name: "Object Detection" },
+      { name: "On-device ML" },
+      { name: "OCR" },
+      { name: "Generative AI" },
+      { name: "LLM Integration" },
+      { name: "Embeddings" },
+      { name: "RAG" },
+      { name: "Prompt Engineering" },
+      { name: "Web Scraping" },
+    ],
+  },
 ];

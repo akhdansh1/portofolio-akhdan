@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Alat, Kode, wrap } from "@/components/dasar";
+import { ToolLogo } from "@/components/icons";
+import { wrap } from "@/components/sections";
 import { proyek } from "@/content/data";
+
+const judul = "font-display m-0 text-[clamp(28px,4vw,40px)] leading-[1.05] font-extrabold";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,51 +28,57 @@ export default async function Halaman({ params }: Props) {
 
   return (
     <article>
-      <div className="gelap text-white" style={{ background: p.latar }}>
-        <div className={`${wrap} pt-10 pb-14 sm:pt-14`}>
-          <Link href="/#proyek" className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Semua proyek</Link>
-          <p className="m-0 mt-6 flex items-center gap-3 font-bold"><Kode j={p.jalur} /><span className="pt-1">{p.kategori}</span></p>
-          <h1 className="m-0 mt-3 text-[clamp(46px,8vw,92px)] leading-[0.96]">{p.nama}</h1>
-          <p className="m-0 mt-5 max-w-[48ch] text-[clamp(19px,2vw,24px)] leading-[1.45]">{p.ringkas}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+      <div className="bg-vio text-white">
+        <div className={`${wrap} flex flex-col gap-5 pt-8 pb-16 sm:pt-12 sm:pb-20`}>
+          <span className="self-start rounded-full bg-ink px-3.5 py-1.5 text-sm font-bold">{p.kategori}</span>
+          <h1 className="hero-h1 font-display m-0 text-[clamp(44px,7vw,92px)] leading-[0.96] font-extrabold">{p.nama}</h1>
+          <p className="m-0 max-w-[640px] text-lg leading-[1.6] sm:text-xl">{p.ringkas}</p>
+          <div className="flex flex-wrap items-center gap-3">
             {p.tautan.map((t, n) => (
-              <a key={t.href} href={t.href} className={`tombol ${n === 0 ? "bg-white text-ink" : "border-2 border-white"}`}>{t.label}</a>
+              <a key={t.href} href={t.href} target="_blank" rel="noopener noreferrer" className={`rounded-2xl px-7 text-lg font-bold ${n === 0 ? "bg-cy py-[18px] text-ink" : "border-2 border-white/60 py-4"}`}>{t.label}</a>
             ))}
           </div>
           {p.bentuk === "hp" ? (
-            <ul className="m-0 mt-12 grid list-none grid-cols-2 gap-4 p-0 sm:gap-6 lg:grid-cols-4">
+            <ul className={`m-0 mt-8 grid list-none gap-4 p-0 sm:gap-6 ${p.layar.length > 1 ? "grid-cols-2 lg:grid-cols-4" : "max-w-[300px]"}`}>
               {p.layar.map((l) => (
-                <li key={l.src}><Image src={l.src} alt={l.alt} width={720} height={1561} sizes="(min-width:1024px) 270px, 45vw" className="h-auto w-full rounded-[22px] border-4 border-ink" /></li>
+                <li key={l.src}><Image src={l.src} alt={l.alt} width={720} height={1561} sizes="(min-width:1024px) 270px, 45vw" className="h-auto w-full rounded-[22px] border-4 border-ink shadow-[0_24px_48px_rgba(21,17,46,0.35)]" /></li>
               ))}
             </ul>
           ) : (
-            <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 sm:gap-6">
+            <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 sm:gap-6">
               {p.layar.map((l, n) => (
-                <li key={l.src} className={n === 0 ? "sm:col-span-2" : ""}><Image src={l.src} alt={l.alt} width={1600} height={1000} sizes="(min-width:640px) 1140px, 95vw" className="h-auto w-full rounded-xl" /></li>
+                <li key={l.src} className={n === 0 ? "sm:col-span-2" : ""}><Image src={l.src} alt={l.alt} width={1600} height={1000} sizes="(min-width:640px) 1140px, 95vw" className="h-auto w-full rounded-[22px] border-4 border-ink shadow-[0_24px_48px_rgba(21,17,46,0.35)]" /></li>
               ))}
             </ul>
           )}
-          {p.catatan && <p className="m-0 mt-5 text-base">{p.catatan}</p>}
+          {p.catatan && <p className="m-0 text-base">{p.catatan}</p>}
         </div>
       </div>
-      <div className={`${wrap} grid grid-cols-1 gap-12 py-16 sm:py-24 lg:grid-cols-[1.4fr_1fr]`}>
-        <div>
-          <h2 className="m-0 text-[34px]">Ceritanya</h2>
-          {p.cerita.map((c) => <p key={c} className="m-0 mt-5 max-w-[62ch] text-xl leading-[1.6]">{c}</p>)}
-          <h2 className="m-0 mt-12 text-[34px]">Dibangun dengan</h2>
-          <ul className="m-0 mt-5 flex list-none flex-wrap gap-x-8 gap-y-4 p-0">{p.stack.map((s) => <Alat key={s.nama} {...s} />)}</ul>
+      <div className={`${wrap} grid grid-cols-1 gap-12 py-16 sm:py-24 lg:grid-cols-[1.3fr_1fr]`}>
+        <div className="flex flex-col gap-5">
+          <h2 className={judul}>Ceritanya</h2>
+          {p.cerita.map((c) => <p key={c} className="m-0 text-lg leading-[1.7] text-mut">{c}</p>)}
+          <h2 className={`${judul} mt-6`}>Dibangun dengan</h2>
+          <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+            {p.stack.map((s) => <li key={s.nama} className={`tchip ${s.logo ? "" : "txt"}`}>{s.logo && <ToolLogo name={s.logo} />}{s.nama}</li>)}
+          </ul>
         </div>
-        <div>
-          <h2 className="m-0 text-[34px]">Yang bisa dilakukan</h2>
-          <ul className="m-0 mt-5 list-none p-0">
-            {p.fitur.map((f) => <li key={f} className="border-t-2 border-line py-4 font-semibold">{f}</li>)}
+        <div className="flex flex-col gap-5">
+          <h2 className={judul}>Yang bisa dilakukan</h2>
+          <ul className="m-0 flex list-none flex-col gap-3 p-0">
+            {p.fitur.map((f) => (
+              <li key={f} className="rv flex gap-3 rounded-2xl bg-lil p-5 text-[17px] leading-relaxed">
+                <span aria-hidden="true" className="mt-2 size-2.5 shrink-0 rounded-full bg-vio" />
+                {f}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
-      <Link href={`/proyek/${lanjut.slug}`} className="gelap block text-white" style={{ background: lanjut.latar }}>
-        <span className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-12`}>
-          <span className="text-xl font-bold">Proyek berikutnya</span>
-          <span className="text-[clamp(32px,5vw,52px)] font-extrabold underline decoration-4 underline-offset-8">{lanjut.nama}</span>
+      <Link href={`/proyek/${lanjut.slug}`} className="block bg-ink text-white">
+        <span className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-14`}>
+          <span className="text-lg font-semibold text-mutd">Proyek berikutnya</span>
+          <span className="font-display text-[clamp(32px,5vw,56px)] font-extrabold underline decoration-cy decoration-4 underline-offset-8">{lanjut.nama}</span>
         </span>
       </Link>
     </article>
