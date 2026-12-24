@@ -14,9 +14,8 @@ export const profil = {
 
 export const rintiskode = "https://rintiskode.vercel.app";
 
-export const url = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+/** Alamat resmi situs, dipakai di sitemap, canonical, dan gambar pratinjau tautan. */
+export const url = "https://akhdanshalahudin.my.id";
 
 export type Layar = { src: string; alt: string };
 export type Proyek = {

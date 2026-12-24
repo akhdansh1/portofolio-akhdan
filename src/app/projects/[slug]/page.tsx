@@ -16,7 +16,7 @@ export const generateStaticParams = () => proyek.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = proyek.find((x) => x.slug === slug);
-  return p ? { title: p.nama, description: p.ringkas } : {};
+  return p ? { title: p.nama, description: p.ringkas, alternates: { canonical: `/projects/${p.slug}` } } : {};
 }
 
 export default async function Halaman({ params }: Props) {
