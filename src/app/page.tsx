@@ -1,15 +1,15 @@
-import { Bidang, Hero, Kontak, Pencapaian, Perjalanan, ProyekSection, Stack, Tentang } from "@/components/sections";
+import { Bukti, Hero, Kontak, Pencapaian, Perjalanan, ProyekSection, Stack, Tentang } from "@/components/sections";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Bidang />
+      <Bukti />
       <ProyekSection />
-      <Tentang />
       <Perjalanan />
-      <Pencapaian />
+      <Tentang />
       <Stack />
+      <Pencapaian />
       <Kontak />
     </>
   );

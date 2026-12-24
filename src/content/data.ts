@@ -2,7 +2,7 @@
 
 export const profil = {
   nama: "Akhdan Shalahudin",
-  singkat: "Aku Akhdan, software engineer yang fokus di aplikasi mobile dan integrasi AI. Aku juga ngajar coding dan AI, dari anak SMP sampai tim perusahaan.",
+  singkat: "Aku Akhdan Shalahudin, software engineer mobile dan AI dari Karawang. Aku juga ngajar coding, dari anak SMP sampai tim perusahaan.",
   deskripsi: "Portofolio Akhdan Shalahudin, software engineer yang fokus di aplikasi mobile dan integrasi AI, sekaligus pengajar coding dan AI.",
   // Email dan WhatsApp diisi lewat environment variable, tidak ditulis di kode. Kosong = tombolnya tidak tampil.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
@@ -33,8 +33,12 @@ export type Proyek = {
   bentuk: "hp" | "desktop";
   latar: string;
   catatan?: string;
-  // Kartu besar di halaman depan
+  // Tiga proyek andalan: tampil di HP besar halaman depan dan jadi studi kasus.
   utama?: boolean;
+  // Kalimat pendek di bawah HP pada halaman depan
+  status?: string;
+  // Tiga hal yang paling penting dibaca recruiter
+  sorot?: { angka: string; isi: string }[];
   // Ikut tampil di rintiskode. Jangan nyalakan untuk proyek yang menyebut kampus atau tempat kerja.
   rintiskode?: boolean;
 };
@@ -73,6 +77,12 @@ export const proyek: Proyek[] = [
     catatan: "Tampilan aplikasi memakai data contoh.",
     latar: "#6E4BFF",
     utama: true,
+    status: "Foto disimpan dulu, terkirim saat ada sinyal",
+    sorot: [
+      { angka: "Offline", isi: "Foto tetap bisa diambil di kebun tanpa sinyal" },
+      { angka: "OCR", isi: "Data KTP dibaca langsung di HP saat pendaftaran" },
+      { angka: "4 orang", isi: "Dikerjakan satu tim, dari aplikasi sampai server" },
+    ],
   },
   {
     slug: "kakao-lens",
@@ -105,6 +115,12 @@ export const proyek: Proyek[] = [
     catatan: "Tampilan aplikasi memakai data contoh.",
     latar: "#3BE3FF",
     utama: true,
+    status: "Penyakit dikenali di HP, tanpa internet",
+    sorot: [
+      { angka: "0,4 detik", isi: "Kira-kira waktu deteksi per foto di HP kelas menengah" },
+      { angka: "29 dari 30", isi: "Diagnosis tetap sama setelah foto dikompresi berat" },
+      { angka: "Di HP", isi: "Model YOLO26 berjalan penuh tanpa internet" },
+    ],
   },
   {
     slug: "siagamagma",
@@ -140,6 +156,12 @@ export const proyek: Proyek[] = [
     latar: "#3BE3FF",
     catatan: "Tangkapan layar memakai data contoh. SiagaMagma bukan kanal peringatan resmi PVMBG.",
     utama: true,
+    status: "Status gunung berubah, notifikasi masuk",
+    sorot: [
+      { angka: "10 besar", isi: "MAGMA API Hack 2026, Badan Geologi" },
+      { angka: "Ketua tim", isi: "Aplikasi Android dan backend FastAPI dikerjakan bareng tim" },
+      { angka: "Cadangan", isi: "Data terakhir tetap terbuka saat API gangguan" },
+    ],
     rintiskode: true,
   },
   {
@@ -165,7 +187,6 @@ export const proyek: Proyek[] = [
     layar: [{ src: "/proyek/skytrack-beranda.webp", alt: "Beranda SkyTrack: suhu 32 derajat, kelembapan, angin, dan prakiraan 5 hari" }],
     bentuk: "hp",
     latar: "#6E4BFF",
-    utama: true,
     rintiskode: true,
   },
   {
@@ -325,7 +346,6 @@ export const proyek: Proyek[] = [
     layar: [{ src: "/proyek/quizblast-awal.webp", alt: "Halaman awal Quiz Blast dengan pilihan jadi pembawa acara atau peserta" }],
     bentuk: "desktop",
     latar: "#8468FF",
-    utama: true,
     rintiskode: true,
   },
 ];
@@ -423,18 +443,12 @@ export const organisasi = [
   { nama: "Anggota komunitas", oleh: "GDG Jakarta, GDG Cloud Jakarta, beberapa GDG on Campus, Google Maps Platform Innovators, Google Cloud & NVIDIA Community, dan Novo Club Batch 3" },
 ];
 
-export const bidang = [
-  { judul: "Mobile", isi: "Android native dengan Kotlin dan Jetpack Compose, atau lintas platform dengan Flutter dan React Native.", tone: "lilac" },
-  { judul: "Web", isi: "React dan Next.js di depan, FastAPI, Laravel, atau Node.js di belakang, plus database-nya.", tone: "cyan" },
-  { judul: "AI", isi: "Deteksi objek dari foto, model yang jalan di HP, OCR, RAG, dan integrasi Gemini.", tone: "ink" },
-] as const;
-
-export const heroChips = [
-  { logo: "kotlin", name: "Kotlin" },
-  { logo: "flutter", name: "Flutter" },
-  { logo: "react", name: "React" },
-  { logo: "laravel", name: "Laravel" },
-  { logo: "python", name: "Python" },
+/** Angka di bawah halaman depan. Semuanya dari CV. */
+export const bukti = [
+  { angka: "10 besar", isi: "MAGMA API Hack 2026 dari Badan Geologi", href: "/proyek/siagamagma" },
+  { angka: "0,4 detik", isi: "deteksi penyakit kakao per foto, langsung di HP", href: "/proyek/kakao-lens" },
+  { angka: "11 proyek", isi: "mobile, web, dan AI yang pernah aku kerjakan", href: "/#proyek" },
+  { angka: "50+", isi: "sertifikat dari Google, Oracle, Microsoft, dan lainnya", href: "/#sertifikat" },
 ];
 
 export type StackItem = { name: string; logo?: string };

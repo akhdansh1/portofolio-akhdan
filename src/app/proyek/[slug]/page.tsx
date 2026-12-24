@@ -39,15 +39,15 @@ export default async function Halaman({ params }: Props) {
           {p.peran && <p className="m-0 font-bold">{p.peran}</p>}
           {p.tautan.length > 0 && <div className="flex flex-wrap items-center gap-3">
             {p.tautan.map((t, n) => (
-              <a key={t.href} href={t.href} target="_blank" rel="noopener noreferrer" className={`rounded-2xl px-7 text-lg font-bold ${n === 0 ? "bg-cy py-[18px] text-ink" : "border-2 border-white/60 py-4"}`}>{t.label}</a>
+              <a key={t.href} href={t.href} target="_blank" rel="noopener noreferrer" className={`tekan rounded-2xl px-7 text-lg font-bold ${n === 0 ? "bg-cy py-[18px] text-ink" : "border-2 border-white/60 py-4"}`}>{t.label}</a>
             ))}
           </div>}
           {p.layar.length === 0 ? (
             <div className="mt-8"><SampulLogo p={p} ukuran="besar" /></div>
           ) : p.bentuk === "hp" ? (
-            <ul className={`m-0 mt-8 grid list-none gap-4 p-0 sm:gap-6 ${p.layar.length > 1 ? "grid-cols-2 lg:grid-cols-4" : "max-w-[300px]"}`}>
+            <ul className="geserhp m-0 mt-8 list-none p-0" tabIndex={p.layar.length > 1 ? 0 : undefined} aria-label={`Tampilan ${p.nama}`}>
               {p.layar.map((l) => (
-                <li key={l.src}><Image src={l.src} alt={l.alt} width={720} height={1561} sizes="(min-width:1024px) 270px, 45vw" className="h-auto w-full rounded-[22px] border-4 border-ink shadow-[0_24px_48px_rgba(21,17,46,0.35)]" /></li>
+                <li key={l.src}><Image src={l.src} alt={l.alt} width={720} height={p.slug === "kakao-lens" ? 1463 : 1561} sizes="270px" className="h-auto w-full rounded-[22px] border-4 border-ink shadow-[0_24px_48px_rgba(21,17,46,0.35)]" /></li>
               ))}
             </ul>
           ) : (
@@ -62,6 +62,16 @@ export default async function Halaman({ params }: Props) {
       </div>
       <div className={`${wrap} grid grid-cols-1 gap-12 py-16 sm:py-24 lg:grid-cols-[1.5fr_1fr]`}>
         <div className="flex flex-col gap-5">
+          {p.sorot && (
+            <ul className="m-0 mb-6 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3">
+              {p.sorot.map((x) => (
+                <li key={x.angka} className="rv flex flex-col gap-1 rounded-2xl bg-ink p-5 text-white">
+                  <span className="font-display text-[26px] leading-tight font-extrabold text-cy">{x.angka}</span>
+                  <span className="text-[15px] leading-snug text-mutd">{x.isi}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <h2 className={judul}>Yang dikerjakan</h2>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             {p.poin.map((f) => (
