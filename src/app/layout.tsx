@@ -10,20 +10,20 @@ const jakarta = localFont({ src: "./fonts/plus-jakarta-sans.woff2", variable: "-
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
-  title: { default: `${profil.nama}, software developer`, template: `%s, ${profil.nama}` },
+  title: { default: `${profil.nama}, software engineer`, template: `%s, ${profil.nama}` },
   description: profil.deskripsi,
-  openGraph: { title: profil.nama, description: profil.deskripsi, siteName: profil.nama, locale: "id_ID", type: "website" },
+  openGraph: { title: profil.nama, description: profil.deskripsi, siteName: profil.nama, locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#6E4BFF" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${bricolage.variable} ${jakarta.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${bricolage.variable} ${jakarta.variable}`} data-scroll-behavior="smooth">
       <body>
-        <a className="skip" href="#konten">Langsung ke konten utama</a>
+        <a className="skip" href="#content">Skip to main content</a>
         <Header />
-        <main id="konten" tabIndex={-1}>{children}</main>
+        <main id="content" tabIndex={-1}>{children}</main>
         <Footer />
         <NavBawah />
         <RevealObserver />

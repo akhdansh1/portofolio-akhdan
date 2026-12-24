@@ -45,7 +45,7 @@ export default async function Halaman({ params }: Props) {
           {p.layar.length === 0 ? (
             <div className="mt-8"><SampulLogo p={p} ukuran="besar" /></div>
           ) : p.bentuk === "hp" ? (
-            <ul className="geserhp m-0 mt-8 list-none p-0" tabIndex={p.layar.length > 1 ? 0 : undefined} aria-label={`Tampilan ${p.nama}`}>
+            <ul className="geserhp m-0 mt-8 list-none p-0" tabIndex={p.layar.length > 1 ? 0 : undefined} aria-label={`${p.nama} screens`}>
               {p.layar.map((l) => (
                 <li key={l.src}><Image src={l.src} alt={l.alt} width={720} height={p.slug === "kakao-lens" ? 1463 : 1561} sizes="270px" className="h-auto w-full rounded-[22px] border-4 border-ink shadow-[0_24px_48px_rgba(21,17,46,0.35)]" /></li>
               ))}
@@ -72,7 +72,7 @@ export default async function Halaman({ params }: Props) {
               ))}
             </ul>
           )}
-          <h2 className={judul}>Yang dikerjakan</h2>
+          <h2 className={judul}>What I worked on</h2>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             {p.poin.map((f) => (
               <li key={f} className="rv flex gap-3 rounded-2xl bg-lil p-5 text-[17px] leading-relaxed">
@@ -83,15 +83,15 @@ export default async function Halaman({ params }: Props) {
           </ul>
         </div>
         <div className="flex flex-col gap-5">
-          <h2 className={judul}>Dibangun dengan</h2>
+          <h2 className={judul}>Built with</h2>
           <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
             {p.stack.map((s) => <li key={s.nama} className={`tchip ${s.logo ? "" : "txt"}`}>{s.logo && <ToolLogo name={s.logo} />}{s.nama}</li>)}
           </ul>
         </div>
       </div>
-      <Link href={`/proyek/${lanjut.slug}`} className="block bg-ink text-white">
+      <Link href={`/projects/${lanjut.slug}`} className="block bg-ink text-white">
         <span className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-14`}>
-          <span className="text-lg font-semibold text-mutd">Proyek berikutnya</span>
+          <span className="text-lg font-semibold text-mutd">Next project</span>
           <span className="font-display text-[clamp(32px,5vw,56px)] font-extrabold underline decoration-cy decoration-4 underline-offset-8">{lanjut.nama}</span>
         </span>
       </Link>

@@ -45,7 +45,7 @@ function setPaused(v: boolean) {
 /** Tombol buat menjeda semua animasi di halaman (WCAG 2.2.2). */
 export function PauseToggle({ ringkas = false }: { ringkas?: boolean }) {
   const on = useSyncExternalStore(langganan, () => paused, () => false);
-  const teks = on ? "Putar lagi animasi" : "Jeda semua animasi";
+  const teks = on ? "Resume animations" : "Pause all animations";
   return (
     <label className={`pausebtn ${ringkas ? "kecil" : ""}`}>
       <input type="checkbox" checked={on} onChange={(e) => setPaused(e.target.checked)} />
@@ -92,7 +92,7 @@ export function PanggungHP({ items }: { items: Tayang[] }) {
         {items.map((it, i) => {
           const pos = i === on ? "tengah" : i === (on + 1) % n ? "kanan" : "kiri";
           return (
-            <Link key={it.slug} href={`/proyek/${it.slug}`} data-pos={pos} className="hp3d" tabIndex={i === on ? 0 : -1} aria-hidden={i !== on} draggable={false}
+            <Link key={it.slug} href={`/projects/${it.slug}`} data-pos={pos} className="hp3d" tabIndex={i === on ? 0 : -1} aria-hidden={i !== on} draggable={false}
               onClick={(e) => {
                 if (i !== on) {
                   e.preventDefault();
@@ -127,9 +127,9 @@ type Baris = { slug: string; nama: string; kategori: string; waktu?: string; rin
 
 /** Proyek lain dalam bentuk baris ringkas, bisa disaring. */
 export function DaftarProyek({ items }: { items: Baris[] }) {
-  const [saring, setSaring] = useState("Semua");
-  const jenis = (b: Baris) => (b.kategori.includes("web") ? "Web" : "Mobile");
-  const tampil = items.filter((b) => saring === "Semua" || jenis(b) === saring);
+  const [saring, setSaring] = useState("All");
+  const jenis = (b: Baris) => (b.kategori.startsWith("Web") ? "Web" : "Mobile");
+  const tampil = items.filter((b) => saring === "All" || jenis(b) === saring);
 
   function pilih(v: string) {
     const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches || paused;
@@ -140,20 +140,20 @@ export function DaftarProyek({ items }: { items: Baris[] }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h3 className="font-display m-0 text-[clamp(28px,3.6vw,42px)] leading-tight font-extrabold">Proyek lainnya</h3>
-        <div role="group" aria-label="Saring proyek" className="flex gap-2">
-          {["Semua", "Mobile", "Web"].map((v) => (
+        <h3 className="font-display m-0 text-[clamp(28px,3.6vw,42px)] leading-tight font-extrabold">More projects</h3>
+        <div role="group" aria-label="Filter projects" className="flex gap-2">
+          {["All", "Mobile", "Web"].map((v) => (
             <button key={v} type="button" aria-pressed={saring === v} onClick={() => pilih(v)} className="saring">
               {v}
             </button>
           ))}
         </div>
       </div>
-      <p className="sr-only" role="status">{tampil.length} proyek ditampilkan</p>
+      <p className="sr-only" role="status">{tampil.length} projects shown</p>
       <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:gap-4 lg:grid-cols-2">
         {tampil.map((b) => (
           <li key={b.slug} style={{ viewTransitionName: `p-${b.slug}` } as CSSProperties}>
-            <Link href={`/proyek/${b.slug}`} className="barisp group">
+            <Link href={`/projects/${b.slug}`} className="barisp group">
               <span className="thumb" style={{ background: b.latar }} aria-hidden="true">
                 {b.src ? (
                   <Image src={b.src} alt="" width={b.hp ? 720 : 1600} height={b.hp ? 1561 : 1000} sizes="160px" className={b.hp ? "mt-3 h-auto w-[62%] self-start rounded-t-lg border-2 border-b-0 border-ink" : "h-full w-full object-cover"} />
@@ -180,10 +180,10 @@ export function DaftarProyek({ items }: { items: Baris[] }) {
 }
 
 const IKON = {
-  proyek: "M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z",
-  pengalaman: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  projects: "M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z",
+  experience: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
   stack: "M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4",
-  kontak: "M4 6h16v12H4zM4 7l8 6 8-6",
+  contact: "M4 6h16v12H4zM4 7l8 6 8-6",
 };
 
 /** Navigasi bawah ala aplikasi, khusus layar kecil. */
@@ -193,15 +193,15 @@ export function NavBawah() {
   useEffect(() => {
     if (pathname !== "/") return;
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setAktif(e.target.id)), { rootMargin: "-45% 0px -50% 0px" });
-    ["atas", "tentang", "sertifikat", ...Object.keys(IKON)].forEach((id) => {
+    ["atas", "about", "certificates", ...Object.keys(IKON)].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
   }, [pathname]);
-  const kini = pathname.startsWith("/proyek/") ? "proyek" : aktif;
+  const kini = pathname.startsWith("/projects/") ? "projects" : aktif;
   return (
-    <nav aria-label="Navigasi bawah" className="navbawah">
+    <nav aria-label="Bottom navigation" className="navbawah">
       {(Object.keys(IKON) as (keyof typeof IKON)[]).map((id) => (
         <Link key={id} href={`/#${id}`} aria-current={kini === id ? "true" : undefined}>
           <span className="pil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={IKON[id]} /></svg></span>

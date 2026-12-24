@@ -1,4 +1,6 @@
-# Portofolio Akhdan Shalahudin
+# Akhdan Shalahudin, portfolio
+
+Isi situs berbahasa Inggris, komentar kode berbahasa Indonesia.
 
 Next.js 16, React 19, Tailwind CSS 4. Semua halaman statis.
 
@@ -13,7 +15,7 @@ Isinya mengikuti CV. Tambah proyek: isi satu objek di `proyek`, lalu simpan gamb
 Tampilannya sengaja disamakan dengan rintiskode (warna, font, kartu, animasi) di `globals.css` dan `sections.tsx`.
 
 ## Terhubung ke rintiskode
-`/proyek.json` berisi proyek yang ditandai `rintiskode: true` dan dibaca rintiskode untuk bagian "Yang pernah dibangun".
+`/proyek.json` berisi proyek yang punya `rintiskode` (teks bahasa Indonesia) dan dibaca rintiskode untuk bagian "Yang pernah dibangun".
 Di Vercel rintiskode, isi `PORTFOLIO_URL` dengan alamat situs ini, lalu Redeploy.
 
 ## Deploy
