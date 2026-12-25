@@ -32,6 +32,8 @@ export type Proyek = {
   bentuk: "hp" | "desktop";
   latar: string;
   catatan?: string;
+  // Gambar kecil di daftar tampil sebagai jendela aplikasi, bukan penuh satu kotak
+  jendela?: boolean;
   // Tiga proyek andalan: tampil di HP besar halaman depan dan jadi studi kasus.
   utama?: boolean;
   // Kalimat pendek di bawah HP pada halaman depan
@@ -231,7 +233,9 @@ export const proyek: Proyek[] = [
       { nama: "Gemini", logo: "gemini" },
     ],
     tautan: [],
-    layar: [],
+    layar: [{ src: "/proyek/impact-katalog.webp", alt: "IMPACT catalog page with item search, category filters, and item cards showing the latest purchase price and supplier" }],
+    catatan: "Screens show sample data.",
+    jendela: true,
     bentuk: "desktop",
     latar: "#3BE3FF",
   },
@@ -248,7 +252,9 @@ export const proyek: Proyek[] = [
     ],
     stack: [{ nama: "Supabase", logo: "supabase" }, { nama: "Web Scraping" }],
     tautan: [],
-    layar: [],
+    layar: [{ src: "/proyek/orbit-dashboard.webp", alt: "ORBIT admin overview with tender counts, a priority action queue, and processing progress" }],
+    catatan: "Screens show sample data.",
+    jendela: true,
     bentuk: "desktop",
     latar: "#6E4BFF",
   },
@@ -269,7 +275,9 @@ export const proyek: Proyek[] = [
       { nama: "Gemini", logo: "gemini" },
     ],
     tautan: [],
-    layar: [],
+    layar: [{ src: "/proyek/pos-ringkasan.webp", alt: "POS dashboard with weekly sales, gross profit, food cost, and daily sales by channel" }],
+    catatan: "Screens show sample data.",
+    jendela: true,
     bentuk: "desktop",
     latar: "#8468FF",
   },

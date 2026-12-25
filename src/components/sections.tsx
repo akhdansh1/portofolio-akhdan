@@ -160,7 +160,7 @@ export function ProyekSection() {
             {andalan.map((p, i) => <StudiKasus key={p.slug} p={p} i={i} />)}
           </ul>
         </div>
-        <DaftarProyek items={lain.map((p) => ({ slug: p.slug, nama: p.nama, kategori: p.kategori, waktu: p.waktu, ringkas: p.ringkas, latar: p.latar, hp: p.bentuk === "hp", src: p.layar[0]?.src, logos: p.stack.flatMap((x) => (x.logo ? [x.logo] : [])) }))} />
+        <DaftarProyek items={lain.map((p) => ({ slug: p.slug, nama: p.nama, kategori: p.kategori, waktu: p.waktu, ringkas: p.ringkas, latar: p.latar, hp: p.bentuk === "hp", jendela: p.jendela, src: p.layar[0]?.src, logos: p.stack.flatMap((x) => (x.logo ? [x.logo] : [])) }))} />
       </div>
     </section>
   );

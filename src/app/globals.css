@@ -161,6 +161,8 @@ label:has(input:focus-visible) {
 .barisp .thumb { display: flex; flex: none; align-items: center; justify-content: center; width: 96px; height: 116px; overflow: hidden; border-radius: 14px; }
 .barisp .thumb img { transition: transform 0.4s; }
 .barisp:hover .thumb img { transform: scale(1.08); }
+.barisp .thumb:has(> .max-w-none) { justify-content: flex-start; }
+.barisp .thumb > .max-w-none { transform-origin: top left; }
 @media (min-width: 640px) { .barisp { gap: 22px; } .barisp .thumb { width: 150px; height: 140px; } }
 ::view-transition-group(*) { animation-duration: 0.38s; }
 

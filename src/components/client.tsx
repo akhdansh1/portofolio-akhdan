@@ -123,7 +123,7 @@ export function PanggungHP({ items }: { items: Tayang[] }) {
   );
 }
 
-type Baris = { slug: string; nama: string; kategori: string; waktu?: string; ringkas: string; latar: string; hp: boolean; src?: string; logos: string[] };
+type Baris = { slug: string; nama: string; kategori: string; waktu?: string; ringkas: string; latar: string; hp: boolean; jendela?: boolean; src?: string; logos: string[] };
 
 /** Proyek lain dalam bentuk baris ringkas, bisa disaring. */
 export function DaftarProyek({ items }: { items: Baris[] }) {
@@ -156,7 +156,7 @@ export function DaftarProyek({ items }: { items: Baris[] }) {
             <Link href={`/projects/${b.slug}`} className="barisp group">
               <span className="thumb" style={{ background: b.latar }} aria-hidden="true">
                 {b.src ? (
-                  <Image src={b.src} alt="" width={b.hp ? 720 : 1600} height={b.hp ? 1561 : 1000} sizes="160px" className={b.hp ? "mt-3 h-auto w-[62%] self-start rounded-t-lg border-2 border-b-0 border-ink" : "h-full w-full object-cover"} />
+                  <Image src={b.src} alt="" width={b.hp ? 720 : 1600} height={b.hp ? 1561 : 1000} sizes={b.jendela ? "320px" : "160px"} className={b.jendela ? "mt-4 ml-4 h-auto w-[270px] max-w-none shrink-0 self-start rounded-tl-lg border-2 border-r-0 border-ink" : b.hp ? "mt-3 h-auto w-[62%] self-start rounded-t-lg border-2 border-b-0 border-ink" : "h-full w-full object-cover"} />
                 ) : (
                   <span className={`grid gap-1.5 ${b.logos.length > 1 ? "grid-cols-2" : ""}`}>
                     {b.logos.slice(0, 4).map((l) => (
