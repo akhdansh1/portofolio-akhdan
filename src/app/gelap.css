@@ -1,0 +1,32 @@
+/* ---------- Mode malam ----------
+   Permukaan dan teks memakai variabel. Bidang yang warnanya terang (cyan, kuning, hijau muda, alas logo, sertifikat)
+   mengembalikan variabelnya ke versi siang, jadi isi di dalamnya otomatis tetap terbaca. */
+:root { --kertas: #fff; --teks: #15112e; --vio-teks: #6e4bff; --merah: #b4232f; --hijau: #0b6b3a; }
+
+html[data-tema="gelap"] {
+  color-scheme: dark;
+  --kertas: #1a1538; --teks: #f3f0ff; --vio-teks: #b7a8ff; --merah: #ff9ba3; --hijau: #74e6a6;
+  --color-lil: #17122f; --color-lil2: #2e2660; --color-line: #3a3170; --color-mut: #c1b9ea;
+}
+html[data-tema="gelap"] body { background: #0e0b20; color: var(--teks); }
+
+:where(html[data-tema="gelap"]) :is(.bg-cy, .tchip:not(.txt), .hchip, .bg-white:has(> .lg), .bg-white:has(> img)) {
+  --kertas: #fff; --teks: #15112e; --vio-teks: #6e4bff; --merah: #b4232f; --hijau: #0b6b3a;
+  --color-lil: #f4f1ff; --color-lil2: #e9e4ff; --color-line: #e6e1fa; --color-mut: #4a4570;
+  color: var(--teks);
+}
+:where(html[data-tema="gelap"]) .bg-lil:has(> .lg) { background-color: #fff; }
+
+/* Warna utilitas yang maknanya "kertas" atau "tinta" */
+:where(html[data-tema="gelap"]) .bg-white { background-color: var(--kertas); }
+:where(html[data-tema="gelap"]) .aria-\[current\]\:bg-white[aria-current] { background-color: var(--kertas); }
+:where(html[data-tema="gelap"]) .text-ink { color: var(--teks); }
+:where(html[data-tema="gelap"]) .text-vio { color: var(--vio-teks); }
+:where(html[data-tema="gelap"]) .bg-ink { background-color: #221b49; }
+:where(html[data-tema="gelap"]) .bg-ink\/8 { background-color: rgba(255, 255, 255, 0.12); }
+:where(html[data-tema="gelap"]) .bg-card { background-color: #1a1538; }
+html[data-tema="gelap"] dialog { outline: 2px solid var(--color-line); outline-offset: -1px; }
+
+/* Pergantian mode: silang pudar singkat */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

@@ -3,10 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolLogo } from "@/components/icons";
+import { Maskot, type Alat } from "@/components/maskot";
 import { SampulLogo, wrap } from "@/components/sections";
 import { proyek } from "@/content/data";
 
 const judul = "font-display m-0 text-[clamp(28px,4vw,40px)] leading-[1.05] font-extrabold";
+
+// Barang yang dibawa maskot di tiap proyek
+const BAWAAN: Record<string, Alat> = { "ai-kakao": "kaca", "kakao-lens": "kamera", siagamagma: "gembok", skytrack: "topi", "t-connect": "kalkulator", impact: "koran", orbit: "kaca", "suzys-kitchen-pos": "papan", "scholar-itsb": "buku", "dcn-itsb": "laptop", "quiz-blast": "pensil" };
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,8 +32,10 @@ export default async function Halaman({ params }: Props) {
 
   return (
     <article>
-      <div className="bg-vio text-white">
+      <div className="overflow-hidden bg-vio text-white">
         <div className={`${wrap} flex flex-col gap-5 pt-8 pb-16 sm:pt-12 sm:pb-20`}>
+          <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="flex flex-col gap-5 lg:pb-10">
           <span className="flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold">
             <span className="rounded-full bg-ink px-3.5 py-1.5 text-sm font-bold">{p.kategori}</span>
             {p.waktu}
@@ -42,6 +48,10 @@ export default async function Halaman({ params }: Props) {
               <a key={t.href} href={t.href} target="_blank" rel="noopener noreferrer" className={`tekan rounded-2xl px-7 text-lg font-bold ${n === 0 ? "bg-cy py-[18px] text-ink" : "border-2 border-white/60 py-4"}`}>{t.label}</a>
             ))}
           </div>}
+          </div>
+          <Maskot key={p.slug} alat={BAWAAN[p.slug]} ucapan={[p.status ? `${p.status}.` : "Want a closer look?", `Built with ${p.stack[0].nama}.`, "Scroll down for the details."]} className="justify-end lg:w-[260px]" />
+          </div>
+          <div className="relative z-[1] -mt-5 h-1 rounded-full bg-[#fff]" aria-hidden="true" />
           {p.layar.length === 0 ? (
             <div className="mt-8"><SampulLogo p={p} ukuran="besar" /></div>
           ) : p.bentuk === "hp" ? (

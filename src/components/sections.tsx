@@ -3,7 +3,11 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { bahasa, bukti, organisasi, pendidikan, penghargaan, perjalanan, profil, proyek, rintiskode, semuaSertifikat, sertifikat, stack, type Proyek } from "@/content/data";
 import { DaftarProyek, PanggungHP, PauseToggle } from "./client";
+import { TombolBunyi } from "./bunyi";
+import { Hubungi } from "./hubungi";
 import { BrandMark, MailIcon, SocialIcon, ToolLogo } from "./icons";
+import { KepalaMaskot, Maskot, MaskotNongol } from "./maskot";
+import { TombolTema } from "./tema";
 
 // Warna, font, dan gaya kartu sengaja sekeluarga dengan rintiskode.
 export const wrap = "mx-auto max-w-[1200px] px-5 sm:px-6";
@@ -25,16 +29,16 @@ function Nama({ size = 26 }: { size?: number }) {
 export function Header() {
   return (
     <div className="kepala bg-vio text-white">
-      <header className={`${wrap} flex h-16 items-center justify-between gap-4`}>
-        <Link href="/" className="py-1"><Nama size={22} /></Link>
-        <nav aria-label="Main navigation" className="hidden text-base font-semibold md:flex md:gap-2">
+      <header className={`${wrap} flex h-[68px] items-center justify-between gap-3`}>
+        <Link href="/" className="flex min-h-11 items-center gap-2.5"><span className="max-[374px]:hidden"><KepalaMaskot /></span><Nama size={21} /></Link>
+        <nav aria-label="Main navigation" className="ml-auto hidden text-base font-semibold md:flex md:gap-1">
           {menu.map(([href, label]) => (
             <Link key={href} href={href} className="rounded-xl p-2.5 whitespace-nowrap underline-offset-4 hover:underline">{label}</Link>
           ))}
         </nav>
-        <div className="flex gap-2 md:hidden">
-          <a href={profil.linkedin} {...luar} aria-label="Akhdan on LinkedIn" className="flex size-11 items-center justify-center rounded-xl bg-white/15"><SocialIcon name="linkedin" size={20} /></a>
-          <a href={profil.github} {...luar} aria-label="Akhdan on GitHub" className="flex size-11 items-center justify-center rounded-xl bg-white"><ToolLogo name="github" size={20} /></a>
+        <div className="flex gap-1.5">
+          <TombolTema ringkas className="flex size-11 justify-center rounded-xl bg-white/15 hover:bg-white/25" />
+          <TombolBunyi ringkas className="flex size-11 justify-center rounded-xl bg-white/15 hover:bg-white/25" />
         </div>
       </header>
       <span className="maju" aria-hidden="true" />
@@ -57,7 +61,7 @@ export function Hero() {
           <p className="m-0 max-w-[520px] text-lg leading-[1.55] sm:text-xl">{profil.singkat}</p>
           <div className="flex flex-wrap gap-3">
             <a href="#projects" className="tekan rounded-2xl bg-cy px-5 py-[17px] sm:px-7 text-lg font-bold text-ink">View projects</a>
-            <a href="#contact" className="tekan rounded-2xl border-2 border-white/60 px-5 py-[15px] sm:px-7 text-lg font-bold">Contact me</a>
+            <Hubungi className="tekan rounded-2xl border-2 border-white/60 px-5 py-[15px] sm:px-7 text-lg font-bold">Contact me</Hubungi>
           </div>
         </div>
         <PanggungHP items={andalan.map((p) => ({ slug: p.slug, nama: p.nama, kategori: p.kategori, status: p.status!, src: p.layar[0].src, alt: p.layar[0].alt, tinggi: p.slug === "kakao-lens" ? 1463 : 1561 }))} />
@@ -68,7 +72,8 @@ export function Hero() {
 
 export function Bukti() {
   return (
-    <section className="bg-ink text-white" aria-label="Highlights">
+    <section className="relative bg-ink text-white" aria-label="Highlights">
+      <MaskotNongol className="left-[34%] max-lg:right-5 max-lg:left-auto" tinggi={52} />
       <ul className={`${wrap} m-0 grid list-none grid-cols-2 gap-x-5 gap-y-8 py-10 sm:py-12 lg:grid-cols-4 lg:gap-8`}>
         {bukti.map((b, i) => (
           <li key={b.angka} className="rv" style={delay(i)}>
@@ -202,7 +207,12 @@ export function Perjalanan() {
   return (
     <section id="experience" className="scroll-mt-16 bg-lil" aria-labelledby="perjalanan-title">
       <div className={`${wrap} grid grid-cols-1 gap-8 py-16 sm:py-[104px] lg:grid-cols-[1fr_1.6fr]`}>
-        <h2 id="perjalanan-title" className={`${h2} self-start lg:sticky lg:top-28`}>Work experience.</h2>
+        <div className="flex flex-col gap-8 self-start lg:sticky lg:top-28">
+          <h2 id="perjalanan-title" className={`rv ${h2}`}>Work experience.</h2>
+          <div className="rv flex justify-center overflow-hidden rounded-[28px] bg-vio px-5 pt-6 lg:max-w-[340px]">
+            <Maskot alat="laptop" ucapan={["Tap a role to read more.", "I build apps, and I teach too.", "From middle schoolers to corporate teams."]} className="w-full justify-between lg:justify-end" />
+          </div>
+        </div>
         <ol className="road m-0 flex list-none flex-col gap-3 p-0">
           {perjalanan.map((s, i) => (
             <li key={s.peran + s.tempat} className="relative flex gap-3 sm:gap-6">
@@ -242,7 +252,7 @@ export function Stack() {
     <section id="stack" className="scroll-mt-16 overflow-hidden bg-ink text-white" aria-labelledby="stack-title">
       <div className={`${wrap} flex flex-col gap-10 py-16 sm:py-[88px]`}>
         <div className="flex flex-wrap items-end justify-between gap-5">
-          <h2 id="stack-title" className="rv font-display m-0 max-w-[720px] text-[clamp(32px,4.4vw,46px)] leading-[1.02] font-extrabold">The stack I work with.</h2>
+          <h2 id="stack-title" className="rv font-display m-0 max-w-[720px] text-[clamp(32px,5vw,64px)] leading-[1.02] font-extrabold">The stack I work with.</h2>
         </div>
         <div className="flex flex-col gap-3.5">
           {stack.map((row, n) => {
@@ -280,17 +290,18 @@ export function Pencapaian() {
           <a href={semuaSertifikat} {...luar} className="rounded-2xl bg-ink px-6 py-4 text-base font-bold text-white">See 50+ certificates on LinkedIn</a>
         </div>
         <ul className="geser m-0 list-none p-0" tabIndex={0} aria-label="Certificates, scrollable list">
-          {sertifikat.map((x) => (
-            <li key={x.nama} className="flex flex-col justify-between gap-6 rounded-[20px] bg-lil p-5">
+          {sertifikat.map((x, n) => (
+            <li key={x.nama} className={`kartuser flex flex-col justify-between gap-6 rounded-[20px] p-5 ${["bg-lil", "bg-lil2"][n % 2]}`}>
               {x.href ? <a href={x.href} {...luar} lang={x.id ? "id" : undefined} className="leading-snug font-bold underline decoration-[#CFC4FF] decoration-2 underline-offset-4">{x.nama}</a> : <span className="leading-snug font-bold">{x.nama}</span>}
               <span className="text-[15px] text-mut">{x.oleh}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 pt-8 lg:grid-cols-2">
         {lain.map((d, i) => (
-          <div key={d.judul} style={delay(i)} className={`rv cardfx flex flex-col gap-5 rounded-[28px] p-7 sm:p-9 ${d.box}`}>
+          <div key={d.judul} style={delay(i)} className={`rv cardfx relative flex flex-col gap-5 rounded-[28px] p-7 sm:p-9 ${d.box}`}>
+            {i === 0 && <MaskotNongol alat="toga" className="right-8" tinggi={84} />}
             <h2 className="font-display m-0 text-[36px] leading-tight font-extrabold">{d.judul}</h2>
             <ul className="m-0 flex list-none flex-col gap-4 p-0">
               {d.items.map((x) => (
@@ -315,7 +326,8 @@ const kedua = "lg-btn flex flex-[1_1_100%] items-center justify-center gap-2.5 r
 export function Kontak() {
   return (
     <section id="contact" className={`${wrap} scroll-mt-16 py-16 sm:py-[104px]`} aria-labelledby="kontak-title">
-      <div className="rv cta-glow flex flex-wrap items-center justify-between gap-8 rounded-[28px] bg-ink px-6 py-10 text-white sm:rounded-[36px] sm:px-14 sm:py-16">
+      <div className="rv cta-glow relative flex flex-wrap items-center justify-between gap-8 rounded-[28px] bg-ink px-6 py-10 text-white sm:rounded-[36px] sm:px-14 sm:py-16">
+        <MaskotNongol alat="headphone" className="right-10 sm:right-24" tinggi={78} />
         <div className="flex max-w-[720px] flex-col gap-3.5">
           <h2 id="kontak-title" className="font-display m-0 text-[clamp(36px,5.4vw,68px)] leading-[1.02] font-extrabold">Hiring, planning a project, or need a speaker?</h2>
           <p className="m-0 text-lg leading-relaxed text-mutd">Send me a message and let&rsquo;s talk.</p>
@@ -333,24 +345,29 @@ export function Kontak() {
 export function Footer() {
   const kotak = "soc flex size-11 items-center justify-center rounded-[14px]";
   return (
-    <footer className="border-t border-line max-md:pb-[84px]">
+    <footer className="relative border-t border-line max-md:pb-[84px]">
+      <MaskotNongol alat="kacamata" className="right-[30%] max-sm:hidden" tinggi={58} />
       <div className={`${wrap} flex flex-col gap-8 pt-11 pb-7`}>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-2.5">
-            <Link href="/" className="self-start"><Nama size={22} /></Link>
+            <Link href="/" className="flex min-h-11 items-center gap-2.5 self-start"><KepalaMaskot size={32} /><Nama size={22} /></Link>
             <nav aria-label="Footer navigation" className="-mx-2 flex flex-wrap text-[15px] font-semibold">
-              {menu.map(([href, label]) => <Link key={href} href={href} className="p-2">{label}</Link>)}
+              {menu.map(([href, label]) => <Link key={href} href={href} className="flex min-h-11 items-center px-2 underline-offset-4 hover:underline">{label}</Link>)}
             </nav>
           </div>
+          <div className="flex flex-col gap-3">
+            <TombolTema className="-ml-2 flex min-h-11 self-start rounded-xl px-2 text-[15px] hover:bg-lil" />
+            <TombolBunyi className="-ml-2 flex min-h-11 self-start rounded-xl px-2 text-[15px] hover:bg-lil" />
           <ul className="m-0 flex list-none gap-2.5 p-0" aria-label="Social media">
             <li><a href={profil.instagram} {...luar} aria-label="Akhdan on Instagram" className={kotak} style={{ background: "#FF0069" }}><SocialIcon name="instagram" color="#FFFFFF" /></a></li>
             <li><a href={profil.linkedin} {...luar} aria-label="Akhdan on LinkedIn" className={kotak} style={{ background: "#0A66C2" }}><SocialIcon name="linkedin" color="#FFFFFF" /></a></li>
-            <li><a href={profil.github} {...luar} aria-label="Akhdan on GitHub" className={`${kotak} bg-lil2`}><ToolLogo name="github" /></a></li>
+            <li><a href={profil.github} {...luar} aria-label="Akhdan on GitHub" className={`${kotak} bg-white shadow-[inset_0_0_0_1.5px_#d9d2f7]`}><ToolLogo name="github" /></a></li>
           </ul>
+          </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-line pt-5 text-sm text-mut">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-sm text-mut">
           <span>© 2026 {profil.nama}</span>
-          <a href={rintiskode} className="font-semibold underline underline-offset-4">rintiskode.id</a>
+          <a href={rintiskode} className="flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">rintiskode.id</a>
         </div>
         <PauseToggle />
       </div>
