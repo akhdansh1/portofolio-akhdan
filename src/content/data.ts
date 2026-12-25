@@ -12,7 +12,7 @@ export const profil = {
   instagram: "https://www.instagram.com/akhdansh_",
 };
 
-export const rintiskode = "https://rintiskode.vercel.app";
+export const rintiskode = "https://rintiskode.id";
 
 /** Alamat resmi situs, dipakai di sitemap, canonical, dan gambar pratinjau tautan. */
 export const url = "https://akhdanshalahudin.my.id";

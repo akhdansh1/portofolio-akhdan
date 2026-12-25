@@ -350,7 +350,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-line pt-5 text-sm text-mut">
           <span>© 2026 {profil.nama}</span>
-          <a href={rintiskode} className="font-semibold underline underline-offset-4">rintiskode.vercel.app</a>
+          <a href={rintiskode} className="font-semibold underline underline-offset-4">rintiskode.id</a>
         </div>
         <PauseToggle />
       </div>
