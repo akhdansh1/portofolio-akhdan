@@ -3,7 +3,9 @@
 export const profil = {
   nama: "Akhdan Shalahudin",
   singkat: "I'm Akhdan Shalahudin, a mobile and AI software engineer based in Karawang, Indonesia. I also teach coding, from middle schoolers to corporate teams.",
-  deskripsi: "Portfolio of Akhdan Shalahudin, a software engineer focused on mobile development and AI integration, and a coding and AI trainer.",
+  // Judul di tab browser dan hasil pencarian
+  judul: "Akhdan Shalahudin | Mobile & AI Software Engineer, Indonesia",
+  deskripsi: "Akhdan Shalahudin is a mobile and AI software engineer in Karawang, Indonesia. See his Android, web, and AI projects, experience, and certificates.",
   // Email dan WhatsApp diisi lewat environment variable, tidak ditulis di kode. Kosong = tombolnya tidak tampil.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",

@@ -359,9 +359,9 @@ export function Footer() {
             <TombolTema className="-ml-2 flex min-h-11 self-start rounded-xl px-2 text-[15px] hover:bg-lil" />
             <TombolBunyi className="-ml-2 flex min-h-11 self-start rounded-xl px-2 text-[15px] hover:bg-lil" />
           <ul className="m-0 flex list-none gap-2.5 p-0" aria-label="Social media">
-            <li><a href={profil.instagram} {...luar} aria-label="Akhdan on Instagram" className={kotak} style={{ background: "#FF0069" }}><SocialIcon name="instagram" color="#FFFFFF" /></a></li>
-            <li><a href={profil.linkedin} {...luar} aria-label="Akhdan on LinkedIn" className={kotak} style={{ background: "#0A66C2" }}><SocialIcon name="linkedin" color="#FFFFFF" /></a></li>
-            <li><a href={profil.github} {...luar} aria-label="Akhdan on GitHub" className={`${kotak} bg-white shadow-[inset_0_0_0_1.5px_#d9d2f7]`}><ToolLogo name="github" /></a></li>
+            <li><a href={profil.instagram} {...luar} rel="me noopener noreferrer" aria-label="Akhdan on Instagram" className={kotak} style={{ background: "#FF0069" }}><SocialIcon name="instagram" color="#FFFFFF" /></a></li>
+            <li><a href={profil.linkedin} {...luar} rel="me noopener noreferrer" aria-label="Akhdan on LinkedIn" className={kotak} style={{ background: "#0A66C2" }}><SocialIcon name="linkedin" color="#FFFFFF" /></a></li>
+            <li><a href={profil.github} {...luar} rel="me noopener noreferrer" aria-label="Akhdan on GitHub" className={`${kotak} bg-white shadow-[inset_0_0_0_1.5px_#d9d2f7]`}><ToolLogo name="github" /></a></li>
           </ul>
           </div>
         </div>

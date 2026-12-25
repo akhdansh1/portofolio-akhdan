@@ -13,10 +13,11 @@ const jakarta = localFont({ src: "./fonts/plus-jakarta-sans.woff2", variable: "-
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
-  title: { default: `${profil.nama}, software engineer`, template: `%s, ${profil.nama}` },
+  title: { default: profil.judul, template: `%s | ${profil.nama}` },
   description: profil.deskripsi,
-  openGraph: { title: profil.nama, description: profil.deskripsi, siteName: profil.nama, locale: "en_US", type: "website" },
-  twitter: { card: "summary_large_image" },
+  applicationName: profil.nama,
+  authors: [{ name: profil.nama, url }],
+  creator: profil.nama,
 };
 export const viewport: Viewport = { themeColor: "#6E4BFF" };
 

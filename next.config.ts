@@ -16,12 +16,12 @@ const nextConfig: NextConfig = {
   ],
   // Alamat lama. Pola tanpa titik supaya gambar di /proyek/*.webp tidak ikut dialihkan.
   redirects: async () => [
-    // Alamat vercel.app lama ke domain sendiri. Sengaja sementara (307) supaya bisa dibatalkan kalau domainnya bermasalah.
+    // Alamat vercel.app lama ke domain sendiri. Permanen, supaya Google cuma menyimpan satu alamat.
     {
       source: "/:path*",
       has: [{ type: "host", value: "portofolio-akhdan-shalahudin.vercel.app" }],
       destination: "https://akhdanshalahudin.my.id/:path*",
-      permanent: false,
+      permanent: true,
     },
     { source: "/proyek/:slug([a-z0-9-]+)", destination: "/projects/:slug", permanent: true },
   ],

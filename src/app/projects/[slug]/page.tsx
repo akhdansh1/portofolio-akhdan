@@ -5,12 +5,17 @@ import { notFound } from "next/navigation";
 import { ToolLogo } from "@/components/icons";
 import { Maskot, type Alat } from "@/components/maskot";
 import { SampulLogo, wrap } from "@/components/sections";
-import { proyek } from "@/content/data";
+import { DataTerstruktur, dataProyek } from "@/components/seo";
+import { proyek, type Proyek } from "@/content/data";
+import { pratinjau } from "@/lib/og";
 
 const judul = "font-display m-0 text-[clamp(28px,4vw,40px)] leading-[1.05] font-extrabold";
 
 // Barang yang dibawa maskot di tiap proyek
 const BAWAAN: Record<string, Alat> = { "ai-kakao": "kaca", "kakao-lens": "kamera", siagamagma: "gembok", skytrack: "topi", "t-connect": "kalkulator", impact: "koran", orbit: "kaca", "suzys-kitchen-pos": "papan", "scholar-itsb": "buku", "dcn-itsb": "laptop", "quiz-blast": "pensil" };
+
+/** Ringkasan plus tools utamanya, untuk hasil pencarian. */
+const deskripsi = (p: Proyek) => `${p.ringkas} Built with ${p.stack.slice(0, 3).map((s) => s.nama).join(", ")}.`;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +25,10 @@ export const generateStaticParams = () => proyek.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = proyek.find((x) => x.slug === slug);
-  return p ? { title: p.nama, description: p.ringkas, alternates: { canonical: `/projects/${p.slug}` } } : {};
+  if (!p) return {};
+  const title = `${p.nama}, ${p.kategori}`;
+  const path = `/projects/${p.slug}`;
+  return { title, description: deskripsi(p), alternates: { canonical: path }, ...pratinjau(title, deskripsi(p), path, p.slug, `${p.nama}, a project by Akhdan Shalahudin`) };
 }
 
 export default async function Halaman({ params }: Props) {
@@ -32,10 +40,18 @@ export default async function Halaman({ params }: Props) {
 
   return (
     <article>
+      <DataTerstruktur data={dataProyek(p, deskripsi(p))} />
       <div className="overflow-hidden bg-vio text-white">
         <div className={`${wrap} flex flex-col gap-5 pt-8 pb-16 sm:pt-12 sm:pb-20`}>
           <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="flex flex-col gap-5 lg:pb-10">
+          <nav aria-label="Breadcrumb">
+            <ol className="m-0 -ml-2 flex list-none flex-wrap items-center p-0 font-semibold">
+              <li><Link href="/" className="flex min-h-11 items-center px-2 underline underline-offset-4">Home</Link></li>
+              <li className="flex items-center before:content-['/']"><Link href="/#projects" className="flex min-h-11 items-center px-2 underline underline-offset-4">Projects</Link></li>
+              <li className="flex items-center before:content-['/']"><span aria-current="page" className="px-2">{p.nama}</span></li>
+            </ol>
+          </nav>
           <span className="flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold">
             <span className="rounded-full bg-ink px-3.5 py-1.5 text-sm font-bold">{p.kategori}</span>
             {p.waktu}
