@@ -13,6 +13,14 @@ const nextConfig: NextConfig = {
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
       ],
     },
+    {
+      // Langsung terunduh, dan tidak masuk hasil pencarian karena ada nomor HP di dalamnya.
+      source: "/cv/:path*",
+      headers: [
+        { key: "Content-Disposition", value: "attachment" },
+        { key: "X-Robots-Tag", value: "noindex" },
+      ],
+    },
   ],
   // Alamat lama. Pola tanpa titik supaya gambar di /proyek/*.webp tidak ikut dialihkan.
   redirects: async () => [

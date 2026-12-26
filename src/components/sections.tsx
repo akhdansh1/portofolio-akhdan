@@ -1,10 +1,11 @@
+import { Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { bahasa, bukti, organisasi, pendidikan, penghargaan, perjalanan, profil, proyek, rintiskode, semuaSertifikat, sertifikat, stack, type Proyek } from "@/content/data";
 import { DaftarProyek, PanggungHP, PauseToggle } from "./client";
 import { TombolBunyi } from "./bunyi";
-import { Hubungi } from "./hubungi";
+import { Hubungi, UnduhCV } from "./hubungi";
 import { BrandMark, MailIcon, SocialIcon, ToolLogo } from "./icons";
 import { KepalaMaskot, Maskot, MaskotNongol } from "./maskot";
 import { TombolTema } from "./tema";
@@ -61,6 +62,7 @@ export function Hero() {
           <p className="m-0 max-w-[520px] text-lg leading-[1.55] sm:text-xl">{profil.singkat}</p>
           <div className="flex flex-wrap gap-3">
             <a href="#projects" className="tekan rounded-2xl bg-cy px-5 py-[17px] sm:px-7 text-lg font-bold text-ink">View projects</a>
+            <UnduhCV className="tekan rounded-2xl bg-ink px-5 py-[17px] sm:px-7 text-lg font-bold text-white">Download CV</UnduhCV>
             <Hubungi className="tekan rounded-2xl border-2 border-white/60 px-5 py-[15px] sm:px-7 text-lg font-bold">Contact me</Hubungi>
           </div>
         </div>
@@ -336,6 +338,7 @@ export function Kontak() {
           {wa && <a href={wa} {...luar} className={utama}><SocialIcon name="whatsapp" size={22} />Message on WhatsApp</a>}
           {email && <a href={email} className={wa ? kedua : utama}><MailIcon size={22} />Send an email</a>}
           <a href={profil.linkedin} {...luar} className={wa || email ? kedua : utama}><SocialIcon name="linkedin" size={22} />LinkedIn</a>
+          <UnduhCV className={kedua}><Download size={22} aria-hidden="true" />Download CV</UnduhCV>
         </div>
       </div>
     </section>

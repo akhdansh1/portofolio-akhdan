@@ -14,6 +14,12 @@ export const profil = {
   instagram: "https://www.instagram.com/akhdansh_",
 };
 
+// Berkas ada di public/cv. Kalau CV berubah, timpa berkasnya dengan nama yang sama.
+export const cv = [
+  { bahasa: "English", kode: "EN", href: "/cv/Akhdan-Shalahudin-CV.pdf" },
+  { bahasa: "Bahasa Indonesia", kode: "ID", href: "/cv/Akhdan-Shalahudin-CV-Indonesia.pdf" },
+];
+
 export const rintiskode = "https://rintiskode.id";
 
 /** Alamat resmi situs, dipakai di sitemap, canonical, dan gambar pratinjau tautan. */
@@ -166,6 +172,33 @@ export const proyek: Proyek[] = [
       { angka: "Fallback", isi: "Last known data stays available when the API is down" },
     ],
     rintiskode: { kategori: "Aplikasi Android", ringkas: "Info gunung api, gempa bumi, dan gerakan tanah dalam satu aplikasi. Masuk 10 besar MAGMA API Hack 2026." },
+  },
+  {
+    slug: "rintiskode",
+    nama: "rintiskode",
+    kategori: "Web app",
+    waktu: "Dec 2026",
+    peran: "Founder and developer",
+    ringkas: "A coding and AI learning platform with its own learning management system, built and run by me.",
+    poin: [
+      "Class registration, payment verification, and a dashboard for managing content.",
+      "Lessons with quizzes, project submissions, and certificates that can be verified by QR code.",
+      "Row-level security in PostgreSQL and rate limiting protect student data.",
+      "An AI tutor and a site assistant run on Cloudflare Workers AI.",
+    ],
+    stack: [
+      { nama: "Next.js", logo: "nextjs" },
+      { nama: "TypeScript", logo: "typescript" },
+      { nama: "PostgreSQL", logo: "postgresql" },
+      { nama: "Cloudflare Workers", logo: "cloudflareworkers" },
+      { nama: "React", logo: "react" },
+      { nama: "Tailwind CSS", logo: "tailwindcss" },
+    ],
+    tautan: [{ label: "Visit website", href: rintiskode }],
+    layar: [{ src: "/proyek/rintiskode-beranda.webp", alt: "rintiskode home page in Indonesian with a class search box, training and class buttons, and learning tip cards" }],
+    jendela: true,
+    bentuk: "desktop",
+    latar: "#3BE3FF",
   },
   {
     slug: "skytrack",
@@ -461,7 +494,7 @@ export const organisasi = [
 export const bukti = [
   { angka: "Top 10", isi: "at MAGMA API Hack 2026 by Badan Geologi", href: "/projects/siagamagma" },
   { angka: "0.4 sec", isi: "to detect cocoa disease in a photo, on the phone", href: "/projects/kakao-lens" },
-  { angka: "11 projects", isi: "built across mobile, web, and AI", href: "/#projects" },
+  { angka: "12 projects", isi: "built across mobile, web, and AI", href: "/#projects" },
   { angka: "50+", isi: "certificates from Google, Oracle, Microsoft, and more", href: "/#certificates" },
 ];
 
