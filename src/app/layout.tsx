@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Asisten } from "@/components/asisten";
 import { PemasangBunyi } from "@/components/bunyi";
 import { NavBawah, RevealObserver } from "@/components/client";
 import { Footer, Header } from "@/components/sections";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="content" tabIndex={-1}>{children}</main>
         <Footer />
         <NavBawah />
+        <Asisten />
         <RevealObserver />
         <PemasangBunyi />
       </body>
